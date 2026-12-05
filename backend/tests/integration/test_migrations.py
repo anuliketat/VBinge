@@ -32,9 +32,7 @@ def test_every_app_table_has_rls_enabled(conn):
 
 
 def test_no_policies_defined(conn):
-    n = conn.execute(
-        f"select count(*) from pg_policies where schemaname in ({SCHEMA_LIST})"
-    ).fetchone()[0]
+    n = conn.execute(f"select count(*) from pg_policies where schemaname in ({SCHEMA_LIST})").fetchone()[0]
     assert n == 0
 
 
@@ -63,10 +61,7 @@ def test_anon_and_authenticated_have_no_access(conn):
             ).fetchone()[0]
             assert ok is False, role
             assert (
-                c.execute("select has_schema_privilege(%s, 'taste', 'USAGE')", (role,)).fetchone()[
-                    0
-                ]
-                is False
+                c.execute("select has_schema_privilege(%s, 'taste', 'USAGE')", (role,)).fetchone()[0] is False
             )
 
 
@@ -103,8 +98,7 @@ def test_external_id_unique(conn):
     )
     src = conn.execute("select id from evidence.sources where key='t'").fetchone()[0]
     tid = conn.execute(
-        "insert into catalog.media_titles (media_type, canonical_title) "
-        "values ('MOVIE','X') returning id"
+        "insert into catalog.media_titles (media_type, canonical_title) values ('MOVIE','X') returning id"
     ).fetchone()[0]
     q = (
         "insert into catalog.media_external_ids (media_title_id, namespace, external_id, source_id,"
@@ -120,12 +114,10 @@ def test_external_id_unique(conn):
 
 def test_one_open_availability_span(conn):
     src = conn.execute(
-        "insert into evidence.sources (key, provider, dataset_or_api) values "
-        "('t2','t','t') returning id"
+        "insert into evidence.sources (key, provider, dataset_or_api) values ('t2','t','t') returning id"
     ).fetchone()[0]
     tid = conn.execute(
-        "insert into catalog.media_titles (media_type, canonical_title) values "
-        "('MOVIE','Y') returning id"
+        "insert into catalog.media_titles (media_type, canonical_title) values ('MOVIE','Y') returning id"
     ).fetchone()[0]
     pid = conn.execute(
         "insert into availability.providers (provider_key, display_name) values "

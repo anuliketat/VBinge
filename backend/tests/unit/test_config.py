@@ -46,18 +46,12 @@ def test_ontology_key_must_be_namespaced():
         Ontology.model_validate(
             {
                 "version": "x",
-                "features": {
-                    "oops.key": {"description": "d", "value_type": "bool", "allowed_scopes": []}
-                },
+                "features": {"oops.key": {"description": "d", "value_type": "bool", "allowed_scopes": []}},
             }
         )
 
 
 def test_source_gate_complete_requires_reviewer():
-    fields = {
-        f: "x"
-        for f in SourceEntry.model_fields
-        if f not in ("enabled", "reviewed_by", "reviewed_at")
-    }
+    fields = {f: "x" for f in SourceEntry.model_fields if f not in ("enabled", "reviewed_by", "reviewed_at")}
     assert SourceEntry(**fields).gate_complete is False
     assert SourceEntry(**fields, reviewed_by="me", reviewed_at="2026-12-05").gate_complete is True
