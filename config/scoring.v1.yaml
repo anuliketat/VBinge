@@ -1,0 +1,36 @@
+version: scoring.v1
+region: IN
+providers:
+  required: [NETFLIX, PRIME_VIDEO, ZEE5, APPLE_TV_PLUS, JIOHOTSTAR]
+availability:
+  hot_refresh_hours: 12
+  warm_refresh_hours: 48
+  stale_after_hours: 24
+  included_access_types: [SUBSCRIPTION]
+all_time:
+  weights: {personal_fit: 0.65, quality: 0.25, evidence: 0.10}
+  motif_fit_weights: {component: 0.30, interaction: 0.25, sequence: 0.35, narrative: 0.10}
+  min_personal_fit: 0.55
+  min_evidence: 0.45
+  candidate_pool_size: 300
+current:
+  weights: {quality: 0.40, buzz: 0.30, recency: 0.15, personal_fit: 0.10, evidence: 0.05}
+  min_quality: 0.65
+  min_evidence: 0.50
+  min_buzz_for_momentum_route: 0.60
+  new_to_ott_window_days: 45
+  newly_released_window_days: 90
+  min_independent_source_families: 2
+merge:
+  method: weighted_rrf
+  k: 60
+  all_time_weight: 0.60
+  current_weight: 0.40
+  exploration_every_n: 10
+  max_per_franchise_in_top10: 2
+experience:
+  ontology_version: 0.1.0
+  require_evidence_for_observed_claims: true
+  allow_trailer_scope_claims: true
+  allow_unlicensed_media_ingestion: false
+unknown_policy: renormalize_and_penalize_confidence

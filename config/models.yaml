@@ -1,0 +1,15 @@
+# Per-capability LLM routing. Model names are intentionally empty: they are chosen in M5 from each
+# provider's *current* free-model list and confirmed with the user. Do not fill from memory.
+providers:
+  gemini: {base_url: null, api_key_env: GEMINI_API_KEY, daily_request_budget: null, private_notes_ok: false}
+  groq: {base_url: null, api_key_env: GROQ_API_KEY, daily_request_budget: null, private_notes_ok: false}
+  openrouter: {base_url: null, api_key_env: OPENROUTER_API_KEY, daily_request_budget: null, private_notes_ok: false}
+  ollama: {base_url: null, api_key_env: null, daily_request_budget: null, private_notes_ok: true}
+capabilities:
+  title_resolver: {chain: [], temperature: 0, max_tokens: null, timeout_s: null}
+  scene_sequence_analyser: {chain: [], temperature: 0, max_tokens: null, timeout_s: null}
+  taste_extractor: {chain: [], temperature: 0, max_tokens: null, timeout_s: null, reserved_interactive_budget: null}
+  review_analyser: {chain: [], temperature: 0, max_tokens: null, timeout_s: null}
+  candidate_judge: {chain: [], temperature: 0, max_tokens: null, timeout_s: null, enabled: false}
+  explanation_writer: {chain: [], temperature: 0, max_tokens: null, timeout_s: null}
+embeddings: {model: null, revision: null, dimensions: 384}

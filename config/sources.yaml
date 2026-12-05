@@ -1,0 +1,88 @@
+# Source register (spec section 4 'Non-negotiable source gate').
+# A source may be enabled only when every field is real (no TODO), reviewed_by/reviewed_at are set,
+# and the user has confirmed. Facts below are from the spec and are UNVERIFIED until the M2 terms review.
+sources:
+  tmdb:
+    provider: "TMDB"
+    dataset_or_api: "API v3 (metadata, watch providers, keywords, reviews, trending, videos)"
+    permitted_purpose: "Personal non-commercial MVP"
+    commercial_status: "Free developer tier is non-commercial"
+    attribution_text: "\"This product uses the TMDB API but is not endorsed or certified by TMDB.\" Provider data: \"Powered by JustWatch\" attribution required"
+    cache_retention_rule: "TODO: confirm cache/retention rule from TMDB terms in M2"
+    derivative_data_rights: "TODO"
+    ai_processing_rights: "TODO: confirm AI-processing rights in M2"
+    deletion_obligations: "TODO"
+    rate_limits: "Approx. 40-50 req/s soft ceiling; honour 429 (S14)"
+    reviewed_by: null
+    reviewed_at: null
+    enabled: false
+  watchmode:
+    provider: "Watchmode"
+    dataset_or_api: "API (availability, deep links)"
+    permitted_purpose: "Optional availability adapter; disabled by default"
+    commercial_status: "Developer plan non-commercial; 2,500 credits/month; up to 3 countries"
+    attribution_text: "Attribution required on free plan"
+    cache_retention_rule: "TODO"
+    derivative_data_rights: "TODO"
+    ai_processing_rights: "TODO"
+    deletion_obligations: "TODO"
+    rate_limits: "2,500 credits/month on free plan"
+    reviewed_by: null
+    reviewed_at: null
+    enabled: false
+  wikipedia:
+    provider: "Wikimedia Foundation"
+    dataset_or_api: "MediaWiki Action API (plot sections) + Pageviews REST API"
+    permitted_purpose: "Plot structure for text-scope fingerprints; pageviews as buzz signal"
+    commercial_status: "CC BY-SA text; free API"
+    attribution_text: "Attribute article + revision ID + licence (CC BY-SA)"
+    cache_retention_rule: "TODO: confirm in M2"
+    derivative_data_rights: "Share-alike applies to derivatives of text; store only structured features plus attribution"
+    ai_processing_rights: "TODO: confirm in M2"
+    deletion_obligations: "TODO"
+    rate_limits: "Polite use; User-Agent with contact required"
+    reviewed_by: null
+    reviewed_at: null
+    enabled: false
+  wikidata:
+    provider: "Wikimedia Foundation"
+    dataset_or_api: "Wikidata entity API / SPARQL"
+    permitted_purpose: "Awards, nominations, director, franchise links"
+    commercial_status: "CC0"
+    attribution_text: "None required (CC0)"
+    cache_retention_rule: "TODO: confirm in M2"
+    derivative_data_rights: "CC0, none"
+    ai_processing_rights: "CC0, none"
+    deletion_obligations: "None"
+    rate_limits: "Respect endpoint rate rules"
+    reviewed_by: null
+    reviewed_at: null
+    enabled: false
+  imdb_datasets:
+    provider: "IMDb"
+    dataset_or_api: "Non-commercial datasets (title.ratings.tsv.gz)"
+    permitted_purpose: "Personal non-commercial ratings signal only"
+    commercial_status: "Personal/non-commercial use only; must not be repurposed to build a movie database; scraping prohibited (S6)"
+    attribution_text: "TODO: confirm required attribution in M2"
+    cache_retention_rule: "Stream-filter to catalogue IDs; never persist the full dataset"
+    derivative_data_rights: "TODO"
+    ai_processing_rights: "TODO: confirm in M2"
+    deletion_obligations: "TODO"
+    rate_limits: "Daily file refresh"
+    reviewed_by: null
+    reviewed_at: null
+    enabled: false
+  youtube:
+    provider: "Google"
+    dataset_or_api: "YouTube Data API v3 (videos.list snippet, statistics)"
+    permitted_purpose: "Trailer metadata and view-count deltas as buzz signal"
+    commercial_status: "Free quota"
+    attribution_text: "TODO: confirm API Services ToS attribution"
+    cache_retention_rule: "Metadata only; no video download or retention"
+    derivative_data_rights: "TODO"
+    ai_processing_rights: "TODO: confirm in M2"
+    deletion_obligations: "TODO: confirm refresh/deletion obligations in M2"
+    rate_limits: "10,000 quota units/day; videos.list costs 1 unit per call"
+    reviewed_by: null
+    reviewed_at: null
+    enabled: false

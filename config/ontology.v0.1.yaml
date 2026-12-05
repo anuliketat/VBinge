@@ -1,0 +1,63 @@
+# Experience ontology v0.1 (spec 7.2). Keys are namespaced. `allowed_scopes` lists the evidence
+# scopes that may assert the feature: synopsis/plot text can never assert craft cues (spec 7.4).
+version: 0.1.0
+features:
+  # Affective dynamics: potential to evoke (layer L2), never "the viewer feels".
+  affective.anticipation: {description: Potential to create anticipation, value_type: intensity, allowed_scopes: [SYNOPSIS_SCOPE, PLOT_SUMMARY_SCOPE, TRAILER_METADATA_SCOPE, USER_REPORTED]}
+  affective.awe: {description: Potential to create awe, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, TRAILER_METADATA_SCOPE, USER_REPORTED]}
+  affective.dread: {description: Potential to create dread, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, TRAILER_METADATA_SCOPE, USER_REPORTED]}
+  affective.exhilaration: {description: Potential to create exhilaration, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, TRAILER_METADATA_SCOPE, USER_REPORTED]}
+  affective.tenderness: {description: Potential to create tenderness, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  affective.melancholy: {description: Potential to create melancholy, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  affective.unease: {description: Potential to create unease, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, TRAILER_METADATA_SCOPE, USER_REPORTED]}
+  affective.catharsis: {description: Potential to create catharsis, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  affective.wonder: {description: Potential to create wonder, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, TRAILER_METADATA_SCOPE, USER_REPORTED]}
+  affective.satisfaction: {description: Potential to create satisfaction, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  affective.ambiguity: {description: Potential to leave lingering ambiguity, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  # Cognitive experience
+  cognitive.curiosity: {description: Curiosity, value_type: intensity, allowed_scopes: [SYNOPSIS_SCOPE, PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  cognitive.puzzle_complexity: {description: Puzzle complexity (distinct from confusion), value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  cognitive.complexity: {description: Structural complexity (distinct from confusion), value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  cognitive.revelation: {description: Revelation, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  cognitive.mental_effort: {description: Mental effort demanded, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  cognitive.causal_clarity: {description: Causal clarity, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  cognitive.surprise: {description: Surprise (distinct from randomness), value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  cognitive.predictability: {description: Predictability, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  # Narrative mechanics
+  narrative.stakes: {description: Stakes, value_type: intensity, allowed_scopes: [SYNOPSIS_SCOPE, PLOT_SUMMARY_SCOPE, TRAILER_METADATA_SCOPE, USER_REPORTED]}
+  narrative.urgency: {description: Urgency, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, TRAILER_METADATA_SCOPE, USER_REPORTED]}
+  narrative.escalation: {description: Escalation, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  narrative.reversal: {description: Reversal, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  narrative.convergence: {description: Convergence of threads or characters, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  narrative.payoff: {description: Payoff of earlier setup, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  narrative.delayed_reveal: {description: Delayed reveal, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  narrative.resolution: {description: Resolution, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  narrative.cliffhanger: {description: Cliffhanger, value_type: bool, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  narrative.character_arc: {description: Character arc, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  narrative.coherence: {description: Coherence of causal logic, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  # Sensory / craft: NOT assertable from synopsis/plot text; user-reported or future licensed scope only.
+  craft.editing_rhythm: {description: Editing rhythm, value_type: intensity, allowed_scopes: [USER_REPORTED, LICENSED_VIDEO_SCOPE]}
+  craft.cross_cutting: {description: Cross-cutting between simultaneous events, value_type: bool, allowed_scopes: [USER_REPORTED, LICENSED_VIDEO_SCOPE]}
+  craft.shot_scale: {description: Shot scale, value_type: categorical, allowed_scopes: [USER_REPORTED, LICENSED_VIDEO_SCOPE]}
+  craft.camera_movement: {description: Camera movement, value_type: categorical, allowed_scopes: [USER_REPORTED, LICENSED_VIDEO_SCOPE]}
+  craft.visual_spectacle: {description: Visual spectacle, value_type: intensity, allowed_scopes: [USER_REPORTED, LICENSED_VIDEO_SCOPE]}
+  craft.music_trajectory: {description: Music trajectory, value_type: categorical, allowed_scopes: [USER_REPORTED, LICENSED_VIDEO_SCOPE]}
+  craft.sound_design: {description: Sound design, value_type: intensity, allowed_scopes: [USER_REPORTED, LICENSED_VIDEO_SCOPE]}
+  craft.choreography: {description: Choreography, value_type: intensity, allowed_scopes: [USER_REPORTED, LICENSED_VIDEO_SCOPE]}
+  craft.spatial_clarity: {description: Spatial clarity, value_type: intensity, allowed_scopes: [USER_REPORTED, LICENSED_VIDEO_SCOPE]}
+  # Human / relational
+  relational.loyalty: {description: Loyalty, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  relational.sacrifice: {description: Sacrifice, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  relational.trust: {description: Trust, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  relational.betrayal: {description: Betrayal, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  relational.empathy: {description: Empathy, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  relational.attachment: {description: Attachment, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  relational.moral_dilemma: {description: Moral dilemma, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  relational.group_cohesion: {description: Group cohesion (ensemble), value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  relational.grief: {description: Grief, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  relational.reconciliation: {description: Reconciliation, value_type: intensity, allowed_scopes: [PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  # Context / genre: metadata labels, not a substitute for experiential profile.
+  context.genre: {description: Genre label, value_type: categorical, allowed_scopes: [SYNOPSIS_SCOPE, PLOT_SUMMARY_SCOPE, TRAILER_METADATA_SCOPE, USER_REPORTED]}
+  context.tone: {description: Tone, value_type: categorical, allowed_scopes: [SYNOPSIS_SCOPE, PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  context.setting: {description: Setting / time period, value_type: categorical, allowed_scopes: [SYNOPSIS_SCOPE, PLOT_SUMMARY_SCOPE, USER_REPORTED]}
+  context.content_warning: {description: Content warning, value_type: categorical, allowed_scopes: [SYNOPSIS_SCOPE, PLOT_SUMMARY_SCOPE, USER_REPORTED]}

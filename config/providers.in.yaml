@@ -1,0 +1,9 @@
+# Canonical provider keys -> aliases used to match vendor provider names (region IN).
+# Matching is by alias only; vendor IDs are resolved at bootstrap (M2) and never hard-coded.
+region: IN
+providers:
+  NETFLIX: ["Netflix"]
+  PRIME_VIDEO: ["Amazon Prime Video", "Prime Video"]
+  ZEE5: ["ZEE5", "Zee5"]
+  APPLE_TV_PLUS: ["Apple TV+", "Apple TV Plus", "Apple TV"]
+  JIOHOTSTAR: ["JioHotstar", "Jio Hotstar", "Disney+ Hotstar", "Hotstar"]
