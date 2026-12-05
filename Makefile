@@ -27,7 +27,7 @@ lint:
 
 typecheck:
 	$(BACKEND) mypy
-	cd apps/web && npx tsc --noEmit
+	cd apps/web && npx next typegen && npx tsc --noEmit
 
 migrate:  ## needs DATABASE_URL (M1)
 	$(BACKEND) alembic upgrade head
