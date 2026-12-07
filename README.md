@@ -2,7 +2,7 @@
 
 Private, evidence-grounded Must-Watch list for Indian streaming services (spec: *OTT Experience
 Intelligence Engine v1.0.0*). Build plan: [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md).
-Status: **M0 (scaffold) and M1 (schema + auth) complete**; everything runs free on your own machine.
+Status: **M0 (scaffold) and M1 (schema + auth) complete; M2 (adapters, provider registry) built, awaiting source-register sign-off**; everything runs free on your own machine.
 
 ## Layout
 `backend/` FastAPI + workers (Python 3.12+, uv) · `apps/web/` Next.js PWA · `config/` scoring, ontology,

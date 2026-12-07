@@ -1,0 +1,214 @@
+{
+ "id": 27205,
+ "title": "Inception",
+ "original_language": "en",
+ "overview": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: \"inception\", the implantation of another person's idea into a target's subconscious.",
+ "release_date": "2010-07-15",
+ "vote_average": 8.373,
+ "vote_count": 40938,
+ "popularity": 53.9357,
+ "external_ids": {
+  "imdb_id": "tt1375666",
+  "wikidata_id": "Q25188",
+  "facebook_id": "",
+  "instagram_id": null,
+  "twitter_id": null
+ },
+ "keywords": {
+  "keywords": [
+   {
+    "id": 10364,
+    "name": "mission"
+   },
+   {
+    "id": 1566,
+    "name": "dreams"
+   },
+   {
+    "id": 1930,
+    "name": "kidnapping"
+   },
+   {
+    "id": 470,
+    "name": "spy"
+   },
+   {
+    "id": 1501,
+    "name": "allegory"
+   },
+   {
+    "id": 6258,
+    "name": "intellectual"
+   },
+   {
+    "id": 2887,
+    "name": "manipulation"
+   },
+   {
+    "id": 10051,
+    "name": "heist"
+   },
+   {
+    "id": 10937,
+    "name": "memory"
+   },
+   {
+    "id": 186789,
+    "name": "dream world"
+   },
+   {
+    "id": 234868,
+    "name": "subconscious"
+   },
+   {
+    "id": 315323,
+    "name": "incredulous"
+   },
+   {
+    "id": 325778,
+    "name": "bold"
+   },
+   {
+    "id": 333185,
+    "name": "high concept"
+   },
+   {
+    "id": 346773,
+    "name": "dream"
+   }
+  ]
+ },
+ "videos": {
+  "results": [
+   {
+    "iso_639_1": "en",
+    "iso_3166_1": "US",
+    "name": "The Dream Sequence",
+    "key": "mpj9dL7swwk",
+    "site": "YouTube",
+    "size": 720,
+    "type": "Clip",
+    "official": true,
+    "id": "622d5cc322931a00454e588c",
+    "published_at": "2022-03-09T01:00:20.000Z"
+   },
+   {
+    "iso_639_1": "en",
+    "iso_3166_1": "US",
+    "name": "35mm Theatrical Trailer #3",
+    "key": "cdx31ak4KbQ",
+    "site": "YouTube",
+    "size": 2160,
+    "type": "Trailer",
+    "official": false,
+    "id": "653c6111c8a5ac00e3a09f82",
+    "published_at": "2022-03-07T06:00:19.000Z"
+   }
+  ]
+ },
+ "reviews": {
+  "page": 1,
+  "results": [
+   {
+    "author": "fixture",
+    "author_details": {
+     "name": "",
+     "username": "ohlalipop",
+     "avatar_path": null,
+     "rating": null
+    },
+    "content": "(fixture placeholder review text)",
+    "created_at": "2017-02-09T10:18:55Z",
+    "id": "589c420fc3a3684cde007279",
+    "updated_at": "2021-06-23T15:57:53Z",
+    "url": "https://www.themoviedb.org/review/589c420fc3a3684cde007279"
+   }
+  ],
+  "total_pages": 1,
+  "total_results": 8
+ },
+ "credits": {
+  "crew": [
+   {
+    "adult": false,
+    "gender": 2,
+    "id": 525,
+    "known_for_department": "Directing",
+    "name": "Christopher Nolan",
+    "original_name": "Christopher Nolan",
+    "popularity": 10.0305,
+    "profile_path": "/7ROU8J8CymyVMotrNqDAkLNyTTV.jpg",
+    "credit_id": "5e83ac2ee33f830018359a00",
+    "department": "Directing",
+    "job": "Director"
+   }
+  ]
+ },
+ "watch/providers": {
+  "results": {
+   "IN": {
+    "link": "https://www.themoviedb.org/movie/27205-inception/watch?locale=IN",
+    "flatrate": [
+     {
+      "logo_path": "/rK1KljqmbvO9HQa1PBFLILWah72.png",
+      "provider_id": 8,
+      "provider_name": "Netflix",
+      "display_priority": 1
+     },
+     {
+      "logo_path": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
+      "provider_id": 119,
+      "provider_name": "Amazon Prime Video",
+      "display_priority": 4
+     },
+     {
+      "logo_path": "/ledoS6EgdjTNq8F1e6wubUQer18.png",
+      "provider_id": 2336,
+      "provider_name": "JioHotstar",
+      "display_priority": 6
+     },
+     {
+      "logo_path": "/tpwTT1FpWqLLhxUfAuDavIXDDfI.png",
+      "provider_id": 2100,
+      "provider_name": "Amazon Prime Video with Ads",
+      "display_priority": 70
+     }
+    ],
+    "rent": [
+     {
+      "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+      "provider_id": 2,
+      "provider_name": "Apple TV Store",
+      "display_priority": 8
+     },
+     {
+      "logo_path": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
+      "provider_id": 192,
+      "provider_name": "YouTube",
+      "display_priority": 13
+     },
+     {
+      "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+      "provider_id": 10,
+      "provider_name": "Amazon Video",
+      "display_priority": 40
+     }
+    ],
+    "buy": [
+     {
+      "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+      "provider_id": 2,
+      "provider_name": "Apple TV Store",
+      "display_priority": 8
+     },
+     {
+      "logo_path": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
+      "provider_id": 192,
+      "provider_name": "YouTube",
+      "display_priority": 13
+     }
+    ]
+   }
+  }
+ }
+}

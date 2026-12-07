@@ -1,5 +1,7 @@
-# Canonical provider keys -> aliases used to match vendor provider names (region IN).
-# Matching is by alias only; vendor IDs are resolved at bootstrap (M2) and never hard-coded.
+# Canonical provider keys -> EXACT vendor provider names (region IN), matched case/space-insensitively.
+# Substring matching is deliberately not used: TMDB also lists "Netflix Kids", "Apple TV Store" (rent/buy),
+# "Amazon Prime Video with Ads" etc., which must never be silently merged into a canonical key.
+# Vendor IDs are resolved at bootstrap (M2) and never hard-coded.
 region: IN
 providers:
   NETFLIX: ["Netflix"]

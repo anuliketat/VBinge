@@ -1,0 +1,690 @@
+{
+ "results": [
+  {
+   "provider_id": 2,
+   "provider_name": "Apple TV Store",
+   "display_priorities": {
+    "IN": 8
+   }
+  },
+  {
+   "provider_id": 3,
+   "provider_name": "Google Play Movies",
+   "display_priorities": {
+    "IN": 8
+   }
+  },
+  {
+   "provider_id": 8,
+   "provider_name": "Netflix",
+   "display_priorities": {
+    "IN": 1
+   }
+  },
+  {
+   "provider_id": 10,
+   "provider_name": "Amazon Video",
+   "display_priorities": {
+    "IN": 40
+   }
+  },
+  {
+   "provider_id": 11,
+   "provider_name": "MUBI",
+   "display_priorities": {
+    "IN": 11
+   }
+  },
+  {
+   "provider_id": 73,
+   "provider_name": "Tubi TV",
+   "display_priorities": {
+    "IN": 14
+   }
+  },
+  {
+   "provider_id": 100,
+   "provider_name": "GuideDoc",
+   "display_priorities": {
+    "IN": 14
+   }
+  },
+  {
+   "provider_id": 119,
+   "provider_name": "Amazon Prime Video",
+   "display_priorities": {
+    "IN": 4
+   }
+  },
+  {
+   "provider_id": 124,
+   "provider_name": "Bookmyshow",
+   "display_priorities": {
+    "IN": 45
+   }
+  },
+  {
+   "provider_id": 175,
+   "provider_name": "Netflix Kids",
+   "display_priorities": {
+    "IN": 15
+   }
+  },
+  {
+   "provider_id": 190,
+   "provider_name": "Curiosity Stream",
+   "display_priorities": {
+    "IN": 19
+   }
+  },
+  {
+   "provider_id": 192,
+   "provider_name": "YouTube",
+   "display_priorities": {
+    "IN": 13
+   }
+  },
+  {
+   "provider_id": 201,
+   "provider_name": "MUBI Amazon Channel",
+   "display_priorities": {
+    "IN": 58
+   }
+  },
+  {
+   "provider_id": 232,
+   "provider_name": "Zee5",
+   "display_priorities": {
+    "IN": 10
+   }
+  },
+  {
+   "provider_id": 237,
+   "provider_name": "Sony Liv",
+   "display_priorities": {
+    "IN": 12
+   }
+  },
+  {
+   "provider_id": 283,
+   "provider_name": "Crunchyroll",
+   "display_priorities": {
+    "IN": 9
+   }
+  },
+  {
+   "provider_id": 285,
+   "provider_name": "BBC Player Amazon Channel",
+   "display_priorities": {
+    "IN": 57
+   }
+  },
+  {
+   "provider_id": 309,
+   "provider_name": "Sun Nxt",
+   "display_priorities": {
+    "IN": 16
+   }
+  },
+  {
+   "provider_id": 315,
+   "provider_name": "Hoichoi",
+   "display_priorities": {
+    "IN": 17
+   }
+  },
+  {
+   "provider_id": 350,
+   "provider_name": "Apple TV",
+   "display_priorities": {
+    "IN": 5
+   }
+  },
+  {
+   "provider_id": 437,
+   "provider_name": "Hungama Play",
+   "display_priorities": {
+    "IN": 18
+   }
+  },
+  {
+   "provider_id": 444,
+   "provider_name": "Dekkoo",
+   "display_priorities": {
+    "IN": 34
+   }
+  },
+  {
+   "provider_id": 474,
+   "provider_name": "ShemarooMe",
+   "display_priorities": {
+    "IN": 21
+   }
+  },
+  {
+   "provider_id": 475,
+   "provider_name": "DOCSVILLE",
+   "display_priorities": {
+    "IN": 22
+   }
+  },
+  {
+   "provider_id": 476,
+   "provider_name": "EPIC ON",
+   "display_priorities": {
+    "IN": 20
+   }
+  },
+  {
+   "provider_id": 482,
+   "provider_name": "ManoramaMax",
+   "display_priorities": {
+    "IN": 24
+   }
+  },
+  {
+   "provider_id": 502,
+   "provider_name": "Tata Play",
+   "display_priorities": {
+    "IN": 23
+   }
+  },
+  {
+   "provider_id": 515,
+   "provider_name": "MX Player",
+   "display_priorities": {
+    "IN": 25
+   }
+  },
+  {
+   "provider_id": 528,
+   "provider_name": "AMC+ Amazon Channel",
+   "display_priorities": {
+    "IN": 91
+   }
+  },
+  {
+   "provider_id": 532,
+   "provider_name": "aha",
+   "display_priorities": {
+    "IN": 26
+   }
+  },
+  {
+   "provider_id": 538,
+   "provider_name": "Plex",
+   "display_priorities": {
+    "IN": 27
+   }
+  },
+  {
+   "provider_id": 546,
+   "provider_name": "WOW Presents Plus",
+   "display_priorities": {
+    "IN": 28
+   }
+  },
+  {
+   "provider_id": 551,
+   "provider_name": "Magellan TV",
+   "display_priorities": {
+    "IN": 29
+   }
+  },
+  {
+   "provider_id": 554,
+   "provider_name": "BroadwayHD",
+   "display_priorities": {
+    "IN": 30
+   }
+  },
+  {
+   "provider_id": 559,
+   "provider_name": "Filmzie",
+   "display_priorities": {
+    "IN": 31
+   }
+  },
+  {
+   "provider_id": 561,
+   "provider_name": "Lionsgate Play",
+   "display_priorities": {
+    "IN": 32
+   }
+  },
+  {
+   "provider_id": 562,
+   "provider_name": "MovieSaints",
+   "display_priorities": {
+    "IN": 33
+   }
+  },
+  {
+   "provider_id": 567,
+   "provider_name": "True Story",
+   "display_priorities": {
+    "IN": 35
+   }
+  },
+  {
+   "provider_id": 569,
+   "provider_name": "DocAlliance Films",
+   "display_priorities": {
+    "IN": 36
+   }
+  },
+  {
+   "provider_id": 584,
+   "provider_name": "Discovery+ Amazon Channel",
+   "display_priorities": {
+    "IN": 59
+   }
+  },
+  {
+   "provider_id": 588,
+   "provider_name": "MGM Amazon Channel",
+   "display_priorities": {
+    "IN": 49
+   }
+  },
+  {
+   "provider_id": 603,
+   "provider_name": "CuriosityStream Amazon Channel",
+   "display_priorities": {
+    "IN": 60
+   }
+  },
+  {
+   "provider_id": 604,
+   "provider_name": "DocuBay Amazon Channel",
+   "display_priorities": {
+    "IN": 61
+   }
+  },
+  {
+   "provider_id": 613,
+   "provider_name": "Amazon Prime Video Free with Ads",
+   "display_priorities": {
+    "IN": 92
+   }
+  },
+  {
+   "provider_id": 614,
+   "provider_name": "VI movies and tv",
+   "display_priorities": {
+    "IN": 37
+   }
+  },
+  {
+   "provider_id": 623,
+   "provider_name": "Tencent Video",
+   "display_priorities": {
+    "IN": 93
+   }
+  },
+  {
+   "provider_id": 677,
+   "provider_name": "Eventive",
+   "display_priorities": {
+    "IN": 38
+   }
+  },
+  {
+   "provider_id": 688,
+   "provider_name": "ShortsTV Amazon Channel",
+   "display_priorities": {
+    "IN": 39
+   }
+  },
+  {
+   "provider_id": 692,
+   "provider_name": "Cultpix",
+   "display_priorities": {
+    "IN": 41
+   }
+  },
+  {
+   "provider_id": 701,
+   "provider_name": "FILMBOX+ Stream",
+   "display_priorities": {
+    "IN": 41
+   }
+  },
+  {
+   "provider_id": 1715,
+   "provider_name": "Shahid VIP",
+   "display_priorities": {
+    "IN": 44
+   }
+  },
+  {
+   "provider_id": 1771,
+   "provider_name": "Takflix",
+   "display_priorities": {
+    "IN": 42
+   }
+  },
+  {
+   "provider_id": 1898,
+   "provider_name": "Amazon MX Player",
+   "display_priorities": {
+    "IN": 43
+   }
+  },
+  {
+   "provider_id": 1968,
+   "provider_name": "Crunchyroll Amazon Channel",
+   "display_priorities": {
+    "IN": 49
+   }
+  },
+  {
+   "provider_id": 2053,
+   "provider_name": "Lionsgate Play Apple TV Channel",
+   "display_priorities": {
+    "IN": 46
+   }
+  },
+  {
+   "provider_id": 2059,
+   "provider_name": "Eros Now Select Apple TV channel",
+   "display_priorities": {
+    "IN": 47
+   }
+  },
+  {
+   "provider_id": 2074,
+   "provider_name": "Lionsgate Play Amazon Channel",
+   "display_priorities": {
+    "IN": 48
+   }
+  },
+  {
+   "provider_id": 2100,
+   "provider_name": "Amazon Prime Video with Ads",
+   "display_priorities": {
+    "IN": 70
+   }
+  },
+  {
+   "provider_id": 2141,
+   "provider_name": "MGM Plus Amazon Channel",
+   "display_priorities": {
+    "IN": 73
+   }
+  },
+  {
+   "provider_id": 2158,
+   "provider_name": "Stingray Amazon Channel",
+   "display_priorities": {
+    "IN": 62
+   }
+  },
+  {
+   "provider_id": 2169,
+   "provider_name": "Iwonder Amazon Channel",
+   "display_priorities": {
+    "IN": 63
+   }
+  },
+  {
+   "provider_id": 2176,
+   "provider_name": "Hoichoi Amazon Channel",
+   "display_priorities": {
+    "IN": 50
+   }
+  },
+  {
+   "provider_id": 2177,
+   "provider_name": "ManoramaMAX Amazon Channel",
+   "display_priorities": {
+    "IN": 51
+   }
+  },
+  {
+   "provider_id": 2178,
+   "provider_name": "Chaupal Amazon Channel",
+   "display_priorities": {
+    "IN": 52
+   }
+  },
+  {
+   "provider_id": 2179,
+   "provider_name": "BBC Kids Amazon Channel",
+   "display_priorities": {
+    "IN": 53
+   }
+  },
+  {
+   "provider_id": 2180,
+   "provider_name": "Sony Pictures Amazon Channel",
+   "display_priorities": {
+    "IN": 54
+   }
+  },
+  {
+   "provider_id": 2181,
+   "provider_name": "Vrott Amazon Channel",
+   "display_priorities": {
+    "IN": 55
+   }
+  },
+  {
+   "provider_id": 2182,
+   "provider_name": "Anime Times Amazon Channel",
+   "display_priorities": {
+    "IN": 56
+   }
+  },
+  {
+   "provider_id": 2185,
+   "provider_name": "NammaFlix Amazon Channel",
+   "display_priorities": {
+    "IN": 64
+   }
+  },
+  {
+   "provider_id": 2243,
+   "provider_name": "Apple TV Amazon Channel",
+   "display_priorities": {
+    "IN": 65
+   }
+  },
+  {
+   "provider_id": 2285,
+   "provider_name": "JustWatch TV Free",
+   "display_priorities": {
+    "IN": 4
+   }
+  },
+  {
+   "provider_id": 2330,
+   "provider_name": "Jolt Film",
+   "display_priorities": {
+    "IN": 66
+   }
+  },
+  {
+   "provider_id": 2336,
+   "provider_name": "JioHotstar",
+   "display_priorities": {
+    "IN": 6
+   }
+  },
+  {
+   "provider_id": 2358,
+   "provider_name": "Lionsgate+ Amazon Channel",
+   "display_priorities": {
+    "IN": 86
+   }
+  },
+  {
+   "provider_id": 2405,
+   "provider_name": "IndieFlix Shorts Amazon Channel",
+   "display_priorities": {
+    "IN": 98
+   }
+  },
+  {
+   "provider_id": 2478,
+   "provider_name": "FOUND TV",
+   "display_priorities": {
+    "IN": 67
+   }
+  },
+  {
+   "provider_id": 2479,
+   "provider_name": "Stupid Co",
+   "display_priorities": {
+    "IN": 68
+   }
+  },
+  {
+   "provider_id": 2486,
+   "provider_name": "Asia Premium Amazon Channel ",
+   "display_priorities": {
+    "IN": 94
+   }
+  },
+  {
+   "provider_id": 2491,
+   "provider_name": "Channel K Amazon Channel",
+   "display_priorities": {
+    "IN": 69
+   }
+  },
+  {
+   "provider_id": 2530,
+   "provider_name": "NFDC Amazon Channel",
+   "display_priorities": {
+    "IN": 71
+   }
+  },
+  {
+   "provider_id": 2555,
+   "provider_name": "Bloodstream",
+   "display_priorities": {
+    "IN": 72
+   }
+  },
+  {
+   "provider_id": 2565,
+   "provider_name": "MovieMe",
+   "display_priorities": {
+    "IN": 74
+   }
+  },
+  {
+   "provider_id": 2603,
+   "provider_name": "KableOne",
+   "display_priorities": {
+    "IN": 75
+   }
+  },
+  {
+   "provider_id": 2620,
+   "provider_name": "CaixaForum+",
+   "display_priorities": {
+    "IN": 78
+   }
+  },
+  {
+   "provider_id": 2623,
+   "provider_name": "Artiflix",
+   "display_priorities": {
+    "IN": 81
+   }
+  },
+  {
+   "provider_id": 2667,
+   "provider_name": "YOW.tv",
+   "display_priorities": {
+    "IN": 87
+   }
+  },
+  {
+   "provider_id": 2685,
+   "provider_name": "Artify",
+   "display_priorities": {
+    "IN": 82
+   }
+  },
+  {
+   "provider_id": 2708,
+   "provider_name": " AP International South Cinema Amazon Channel",
+   "display_priorities": {
+    "IN": 84
+   }
+  },
+  {
+   "provider_id": 2736,
+   "provider_name": "Brew",
+   "display_priorities": {
+    "IN": 85
+   }
+  },
+  {
+   "provider_id": 2758,
+   "provider_name": "Goldmines Play Amazon Channel",
+   "display_priorities": {
+    "IN": 87
+   }
+  },
+  {
+   "provider_id": 2759,
+   "provider_name": "JOJO Amazon Channel",
+   "display_priorities": {
+    "IN": 88
+   }
+  },
+  {
+   "provider_id": 2760,
+   "provider_name": "Ultraplaybox Amazon Channel",
+   "display_priorities": {
+    "IN": 89
+   }
+  },
+  {
+   "provider_id": 2765,
+   "provider_name": "Pijama Films",
+   "display_priorities": {
+    "IN": 90
+   }
+  },
+  {
+   "provider_id": 2782,
+   "provider_name": "Filmtap",
+   "display_priorities": {
+    "IN": 0
+   }
+  },
+  {
+   "provider_id": 2790,
+   "provider_name": "Jallosh Amazon Channel",
+   "display_priorities": {
+    "IN": 95
+   }
+  },
+  {
+   "provider_id": 2791,
+   "provider_name": "JustWatch TV Beta",
+   "display_priorities": {
+    "IN": 7
+   }
+  },
+  {
+   "provider_id": 2792,
+   "provider_name": "Sonyliv Amazon Channel",
+   "display_priorities": {
+    "IN": 96
+   }
+  },
+  {
+   "provider_id": 2797,
+   "provider_name": "Movie Sphere+",
+   "display_priorities": {
+    "IN": 97
+   }
+  }
+ ]
+}

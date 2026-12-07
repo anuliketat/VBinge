@@ -267,6 +267,11 @@ Tasks
 
 Tests: contract tests per adapter using recorded fixtures (respx); 429/5xx/401/malformed/partial-outage behaviour (§6.4); alias mapping (each canonical key maps to exactly one vendor ID); disabled source cannot be constructed.
 
+M2 build notes (found against live TMDB): `watch_region=IN` on `/watch/providers/movie` returns an empty list, so the
+adapter fetches the full list and filters on `display_priorities`; aliases are matched exactly because TMDB also lists
+"Netflix Kids", "Apple TV Store" (rent/buy) and "Amazon Prime Video with Ads"; unmapped look-alikes are reported as
+review hints, never auto-mapped.
+
 Exit (spec P0): all five providers map to TMDB IN provider IDs; provider audit written; source register confirmed by user; no blocked critical data dependency.
 
 ---

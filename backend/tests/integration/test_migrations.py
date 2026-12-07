@@ -10,6 +10,7 @@ SCHEMA_LIST = ",".join(f"'{s}'" for s in APP_SCHEMAS)
 
 
 def test_up_down_up_roundtrip():
+    sync_url()  # skips (or refuses Supabase) before anything touches a database
     cfg = alembic_cfg()
     command.downgrade(cfg, "base")
     with psycopg.connect(sync_url()) as c:

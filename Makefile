@@ -1,9 +1,15 @@
-.PHONY: dev test test-integration lint typecheck migrate backup openapi check-config
+.PHONY: dev test test-integration lint typecheck migrate backup openapi check-config sync-providers audit-providers
 BACKEND = uv run --directory backend
 DB_TEST_URL ?= postgresql+asyncpg://postgres:postgres@localhost:54329/vbinge_test
 
 check-config:
 	$(BACKEND) python -m vbinge.entrypoints.cli check-config
+
+sync-providers:  ## map TMDB IN providers to the 5 canonical keys (needs TMDB source enabled + DATABASE_URL)
+	$(BACKEND) python -m vbinge.entrypoints.cli sync-providers
+
+audit-providers:  ## TMDB availability for the titles in docs/audits/provider-audit-titles.yaml
+	$(BACKEND) python -m vbinge.entrypoints.cli audit-providers
 
 dev:  ## api + worker + scheduler + web (Ctrl-C stops all)
 	@trap 'kill 0' INT TERM EXIT; \

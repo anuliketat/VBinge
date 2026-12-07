@@ -1,0 +1,6 @@
+# Add ~30 titles you KNOW are on a service in India right now (about 6 per service).
+# expected_service: NETFLIX | PRIME_VIDEO | ZEE5 | APPLE_TV_PLUS | JIOHOTSTAR
+# media: movie | tv      year: optional but helps disambiguate
+titles: []
+# Example entry (delete this comment block when filling in):
+#  - {title: "Some Title", media: movie, year: 2020, expected_service: NETFLIX}

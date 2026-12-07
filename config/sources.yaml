@@ -1,6 +1,8 @@
 # Source register (spec section 4 'Non-negotiable source gate').
-# A source may be enabled only when every field is real (no TODO), reviewed_by/reviewed_at are set,
-# and the user has confirmed. Facts below are from the spec and are UNVERIFIED until the M2 terms review.
+# A source can be enabled only when every field is real (no TODO), reviewed_by/reviewed_at are set by the
+# user, and enabled is true. Text marked DRAFT was written from general knowledge because the terms pages
+# could not be fetched in the build environment: read the linked terms, correct anything wrong, then set
+# reviewed_by / reviewed_at / enabled yourself. Adapters refuse to construct until you do.
 sources:
   tmdb:
     provider: "TMDB"
@@ -8,24 +10,24 @@ sources:
     permitted_purpose: "Personal non-commercial MVP"
     commercial_status: "Free developer tier is non-commercial"
     attribution_text: "\"This product uses the TMDB API but is not endorsed or certified by TMDB.\" Provider data: \"Powered by JustWatch\" attribution required"
-    cache_retention_rule: "TODO: confirm cache/retention rule from TMDB terms in M2"
-    derivative_data_rights: "TODO"
-    ai_processing_rights: "TODO: confirm AI-processing rights in M2"
-    deletion_obligations: "TODO"
-    rate_limits: "Approx. 40-50 req/s soft ceiling; honour 429 (S14)"
+    cache_retention_rule: "DRAFT (verify https://www.themoviedb.org/api-terms-of-use): cached data may be kept but must be refreshed periodically; do not keep stale copies of removed items. Raw payloads here expire after 30 days."
+    derivative_data_rights: "DRAFT (verify terms): derived fields (scores, features) allowed for the personal app; no redistribution of TMDB data as a competing database"
+    ai_processing_rights: "DRAFT (verify terms): not confirmed. Only synopsis/keywords/vote counts are sent to LLMs, in-session, for the owner's private use; reviews are not redistributed. Re-check before any non-personal use."
+    deletion_obligations: "DRAFT (verify terms): delete/refresh data on TMDB removal or on request; user content (reviews) removed when deleted upstream"
+    rate_limits: "Approx. 40-50 req/s soft ceiling; adapter uses 20 req/s; honours 429 (S14)"
     reviewed_by: null
     reviewed_at: null
     enabled: false
   watchmode:
     provider: "Watchmode"
     dataset_or_api: "API (availability, deep links)"
-    permitted_purpose: "Optional availability adapter; disabled by default"
+    permitted_purpose: "Optional availability adapter; stub only, disabled by default"
     commercial_status: "Developer plan non-commercial; 2,500 credits/month; up to 3 countries"
     attribution_text: "Attribution required on free plan"
-    cache_retention_rule: "TODO"
-    derivative_data_rights: "TODO"
-    ai_processing_rights: "TODO"
-    deletion_obligations: "TODO"
+    cache_retention_rule: "DRAFT: not used; no data stored"
+    derivative_data_rights: "DRAFT: not used"
+    ai_processing_rights: "DRAFT: not used"
+    deletion_obligations: "DRAFT: not used"
     rate_limits: "2,500 credits/month on free plan"
     reviewed_by: null
     reviewed_at: null
@@ -35,12 +37,12 @@ sources:
     dataset_or_api: "MediaWiki Action API (plot sections) + Pageviews REST API"
     permitted_purpose: "Plot structure for text-scope fingerprints; pageviews as buzz signal"
     commercial_status: "CC BY-SA text; free API"
-    attribution_text: "Attribute article + revision ID + licence (CC BY-SA)"
-    cache_retention_rule: "TODO: confirm in M2"
-    derivative_data_rights: "Share-alike applies to derivatives of text; store only structured features plus attribution"
-    ai_processing_rights: "TODO: confirm in M2"
-    deletion_obligations: "TODO"
-    rate_limits: "Polite use; User-Agent with contact required"
+    attribution_text: "Attribute article + revision ID + licence (CC BY-SA 4.0) with a link to the revision"
+    cache_retention_rule: "DRAFT (verify https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use and https://api.wikimedia.org/wiki/Rate_limits): cache with revision ID; refresh on revision change; descriptive User-Agent with contact is mandatory"
+    derivative_data_rights: "Share-alike applies to derivatives of the text; store only structured features plus attribution"
+    ai_processing_rights: "DRAFT: CC BY-SA permits processing with attribution; derived outputs that reproduce text carry share-alike"
+    deletion_obligations: "DRAFT: remove text if the article revision is deleted for legal reasons; otherwise none"
+    rate_limits: "Polite use (about 5 req/s here); User-Agent with contact required"
     reviewed_by: null
     reviewed_at: null
     enabled: false
@@ -50,11 +52,11 @@ sources:
     permitted_purpose: "Awards, nominations, director, franchise links"
     commercial_status: "CC0"
     attribution_text: "None required (CC0)"
-    cache_retention_rule: "TODO: confirm in M2"
+    cache_retention_rule: "DRAFT (verify https://www.wikidata.org/wiki/Wikidata:Licensing): CC0, no retention limit; refresh weekly"
     derivative_data_rights: "CC0, none"
     ai_processing_rights: "CC0, none"
     deletion_obligations: "None"
-    rate_limits: "Respect endpoint rate rules"
+    rate_limits: "Respect endpoint rate rules (about 2 req/s here); User-Agent with contact required"
     reviewed_by: null
     reviewed_at: null
     enabled: false
@@ -63,12 +65,12 @@ sources:
     dataset_or_api: "Non-commercial datasets (title.ratings.tsv.gz)"
     permitted_purpose: "Personal non-commercial ratings signal only"
     commercial_status: "Personal/non-commercial use only; must not be repurposed to build a movie database; scraping prohibited (S6)"
-    attribution_text: "TODO: confirm required attribution in M2"
-    cache_retention_rule: "Stream-filter to catalogue IDs; never persist the full dataset"
-    derivative_data_rights: "TODO"
-    ai_processing_rights: "TODO: confirm in M2"
-    deletion_obligations: "TODO"
-    rate_limits: "Daily file refresh"
+    attribution_text: "DRAFT (verify https://developer.imdb.com/non-commercial-datasets/): information courtesy of IMDb (https://www.imdb.com), used with permission under their non-commercial licence"
+    cache_retention_rule: "Stream-filter to catalogue IDs; never persist the full dataset; keep only rating and vote count per held title"
+    derivative_data_rights: "DRAFT: derived scores for the owner's private use only; no redistribution"
+    ai_processing_rights: "DRAFT (verify terms): only numeric rating and vote count are used, in a deterministic score; not sent to LLMs"
+    deletion_obligations: "DRAFT: delete stored ratings if the personal-use licence is withdrawn"
+    rate_limits: "Daily file refresh; one download per day"
     reviewed_by: null
     reviewed_at: null
     enabled: false
@@ -77,11 +79,11 @@ sources:
     dataset_or_api: "YouTube Data API v3 (videos.list snippet, statistics)"
     permitted_purpose: "Trailer metadata and view-count deltas as buzz signal"
     commercial_status: "Free quota"
-    attribution_text: "TODO: confirm API Services ToS attribution"
-    cache_retention_rule: "Metadata only; no video download or retention"
-    derivative_data_rights: "TODO"
-    ai_processing_rights: "TODO: confirm in M2"
-    deletion_obligations: "TODO: confirm refresh/deletion obligations in M2"
+    attribution_text: "DRAFT (verify https://developers.google.com/youtube/terms/api-services-terms-of-service): link to the YouTube video; show YouTube branding where video is embedded"
+    cache_retention_rule: "DRAFT (verify terms and developer policies): stored API metadata must be refreshed or deleted within 30 days; no video download or retention"
+    derivative_data_rights: "DRAFT: derived counts (view deltas) allowed for the personal app"
+    ai_processing_rights: "DRAFT (verify terms): only counts are used in scoring; titles/descriptions are not sent to LLMs"
+    deletion_obligations: "DRAFT: refresh or delete stored metadata within 30 days; delete on video removal"
     rate_limits: "10,000 quota units/day; videos.list costs 1 unit per call"
     reviewed_by: null
     reviewed_at: null

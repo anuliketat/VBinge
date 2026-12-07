@@ -1,0 +1,93 @@
+{
+ "id": 66732,
+ "name": "Stranger Things",
+ "original_language": "en",
+ "overview": "When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and one strange little girl.",
+ "first_air_date": "2016-07-15",
+ "vote_average": 8.537,
+ "vote_count": 22254,
+ "popularity": 112.5151,
+ "external_ids": {
+  "imdb_id": "tt4574334",
+  "freebase_mid": "/m/0131ln7y",
+  "freebase_id": null,
+  "tvdb_id": 305288,
+  "tvrage_id": 48493,
+  "wikidata_id": "Q19798734",
+  "facebook_id": "StrangerThingsTV",
+  "instagram_id": "strangerthingstv",
+  "twitter_id": "Stranger_Things"
+ },
+ "keywords": {
+  "results": [
+   {
+    "name": "monster",
+    "id": 1299
+   },
+   {
+    "name": "small town",
+    "id": 1415
+   },
+   {
+    "name": "indiana, usa",
+    "id": 1447
+   },
+   {
+    "name": "experiment",
+    "id": 1706
+   },
+   {
+    "name": "halloween",
+    "id": 3335
+   },
+   {
+    "name": "friendship",
+    "id": 6054
+   },
+   {
+    "name": "supernatural",
+    "id": 6152
+   },
+   {
+    "name": "coming of age",
+    "id": 10683
+   },
+   {
+    "name": "parallel world",
+    "id": 33465
+   },
+   {
+    "name": "super power",
+    "id": 33637
+   },
+   {
+    "name": "government conspiracy",
+    "id": 181635
+   },
+   {
+    "name": "teen drama",
+    "id": 193400
+   },
+   {
+    "name": "1980s",
+    "id": 208289
+   },
+   {
+    "name": "supernatural horror",
+    "id": 256183
+   },
+   {
+    "name": "teen horror",
+    "id": 309060
+   },
+   {
+    "name": "horror",
+    "id": 315058
+   },
+   {
+    "name": "depressing",
+    "id": 323809
+   }
+  ]
+ }
+}
