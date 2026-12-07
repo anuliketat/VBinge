@@ -1,6 +1,39 @@
-# Add ~30 titles you KNOW are on a service in India right now (about 6 per service).
+# 30 popular titles, 6 per service, chosen from general knowledge of what each service carries in India.
+# Catalogues change, so some may already have moved: that is exactly what the audit is meant to catch.
 # expected_service: NETFLIX | PRIME_VIDEO | ZEE5 | APPLE_TV_PLUS | JIOHOTSTAR
-# media: movie | tv      year: optional but helps disambiguate
-titles: []
-# Example entry (delete this comment block when filling in):
-#  - {title: "Some Title", media: movie, year: 2020, expected_service: NETFLIX}
+titles:
+  # Netflix
+  - {title: "Stranger Things", media: tv, year: 2016, expected_service: NETFLIX}
+  - {title: "Squid Game", media: tv, year: 2021, expected_service: NETFLIX}
+  - {title: "Wednesday", media: tv, year: 2022, expected_service: NETFLIX}
+  - {title: "Money Heist", media: tv, year: 2017, expected_service: NETFLIX}
+  - {title: "Delhi Crime", media: tv, year: 2019, expected_service: NETFLIX}
+  - {title: "Sacred Games", media: tv, year: 2018, expected_service: NETFLIX}
+  # Prime Video
+  - {title: "The Boys", media: tv, year: 2019, expected_service: PRIME_VIDEO}
+  - {title: "The Family Man", media: tv, year: 2019, expected_service: PRIME_VIDEO}
+  - {title: "Mirzapur", media: tv, year: 2018, expected_service: PRIME_VIDEO}
+  - {title: "Panchayat", media: tv, year: 2020, expected_service: PRIME_VIDEO}
+  - {title: "Fallout", media: tv, year: 2024, expected_service: PRIME_VIDEO}
+  - {title: "Invincible", media: tv, year: 2021, expected_service: PRIME_VIDEO}
+  # Apple TV+
+  - {title: "Ted Lasso", media: tv, year: 2020, expected_service: APPLE_TV_PLUS}
+  - {title: "Severance", media: tv, year: 2022, expected_service: APPLE_TV_PLUS}
+  - {title: "Slow Horses", media: tv, year: 2022, expected_service: APPLE_TV_PLUS}
+  - {title: "Shrinking", media: tv, year: 2023, expected_service: APPLE_TV_PLUS}
+  - {title: "Foundation", media: tv, year: 2021, expected_service: APPLE_TV_PLUS}
+  - {title: "The Morning Show", media: tv, year: 2019, expected_service: APPLE_TV_PLUS}
+  # JioHotstar
+  - {title: "Special Ops", media: tv, year: 2020, expected_service: JIOHOTSTAR}
+  - {title: "Criminal Justice", media: tv, year: 2019, expected_service: JIOHOTSTAR}
+  - {title: "Aarya", media: tv, year: 2020, expected_service: JIOHOTSTAR}
+  - {title: "The Mandalorian", media: tv, year: 2019, expected_service: JIOHOTSTAR}
+  - {title: "Andor", media: tv, year: 2022, expected_service: JIOHOTSTAR}
+  - {title: "Loki", media: tv, year: 2021, expected_service: JIOHOTSTAR}
+  # ZEE5
+  - {title: "Rangbaaz", media: tv, year: 2018, expected_service: ZEE5}
+  - {title: "Abhay", media: tv, year: 2019, expected_service: ZEE5}
+  - {title: "The Broken News", media: tv, year: 2022, expected_service: ZEE5}
+  - {title: "Taj: Divided by Blood", media: tv, year: 2023, expected_service: ZEE5}
+  - {title: "Sirf Ek Bandaa Kaafi Hai", media: movie, year: 2023, expected_service: ZEE5}
+  - {title: "Kaafir", media: tv, year: 2019, expected_service: ZEE5}
