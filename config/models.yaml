@@ -25,11 +25,11 @@ providers:
     daily_request_budget: null  # local: unlimited
     private_notes_ok: true
 capabilities:
-  title_resolver: {chain: ["gemini:TODO_SELECT_MODEL", "groq:TODO_SELECT_MODEL"], temperature: 0, max_tokens: 400, timeout_s: 30}
-  scene_sequence_analyser: {chain: ["gemini:TODO_SELECT_MODEL", "openrouter:TODO_SELECT_MODEL"], temperature: 0, max_tokens: 1500, timeout_s: 60}
-  taste_extractor: {chain: ["gemini:TODO_SELECT_MODEL", "groq:TODO_SELECT_MODEL", "openrouter:TODO_SELECT_MODEL", "ollama:TODO_SELECT_MODEL"], temperature: 0, max_tokens: 1500, timeout_s: 60, reserved_interactive_budget: 40}
-  review_analyser: {chain: ["gemini:TODO_SELECT_MODEL", "groq:TODO_SELECT_MODEL"], temperature: 0, max_tokens: 1500, timeout_s: 60}
+  title_resolver: {chain: ["gemini:TODO_SELECT_MODEL", "groq:openai/gpt-oss-20b"], temperature: 0, max_tokens: 400, timeout_s: 30}
+  scene_sequence_analyser: {chain: ["gemini:TODO_SELECT_MODEL", "openrouter:google/gemma-4-31b-it:free"], temperature: 0, max_tokens: 1500, timeout_s: 60}
+  taste_extractor: {chain: ["gemini:TODO_SELECT_MODEL", "groq:openai/gpt-oss-120b", "openrouter:google/gemma-4-31b-it:free", "ollama:TODO_SELECT_MODEL"], temperature: 0, max_tokens: 1500, timeout_s: 60, reserved_interactive_budget: 40}
+  review_analyser: {chain: ["gemini:TODO_SELECT_MODEL", "groq:openai/gpt-oss-120b"], temperature: 0, max_tokens: 1500, timeout_s: 60}
   candidate_judge: {chain: ["gemini:TODO_SELECT_MODEL"], temperature: 0, max_tokens: 800, timeout_s: 45, enabled: false}
-  explanation_writer: {chain: ["gemini:TODO_SELECT_MODEL", "groq:TODO_SELECT_MODEL"], temperature: 0.2, max_tokens: 600, timeout_s: 30}
-  question_phraser: {chain: ["gemini:TODO_SELECT_MODEL", "groq:TODO_SELECT_MODEL", "ollama:TODO_SELECT_MODEL"], temperature: 0.2, max_tokens: 200, timeout_s: 30, reserved_interactive_budget: 20}
+  explanation_writer: {chain: ["gemini:TODO_SELECT_MODEL", "groq:openai/gpt-oss-20b"], temperature: 0.2, max_tokens: 600, timeout_s: 30}
+  question_phraser: {chain: ["gemini:TODO_SELECT_MODEL", "groq:openai/gpt-oss-20b", "ollama:TODO_SELECT_MODEL"], temperature: 0.2, max_tokens: 200, timeout_s: 30, reserved_interactive_budget: 20}
 embeddings: {model: null, revision: null, dimensions: 384}
