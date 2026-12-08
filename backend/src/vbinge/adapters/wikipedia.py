@@ -88,16 +88,16 @@ class WikipediaAdapter:
             self.SOURCE_KEY,
             "https://en.wikipedia.org",
             headers=headers,
-            rate_per_s=5,
-            burst=5,
+            rate_per_s=1,
+            burst=3,
             transport=transport,
         )
         self.metrics = SourceClient(
             self.SOURCE_KEY,
             "https://wikimedia.org",
             headers=headers,
-            rate_per_s=5,
-            burst=5,
+            rate_per_s=1,
+            burst=3,
             transport=transport,
         )
 

@@ -70,8 +70,8 @@ class WikidataAdapter:
             self.SOURCE_KEY,
             "https://www.wikidata.org",
             headers={"User-Agent": user_agent(contact), "Accept": "application/json"},
-            rate_per_s=2,
-            burst=2,
+            rate_per_s=1,
+            burst=3,
             transport=transport,
         )
 
