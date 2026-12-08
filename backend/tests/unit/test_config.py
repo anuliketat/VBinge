@@ -11,11 +11,20 @@ def test_repo_config_loads_and_validates():
     assert cfg.ontology.version == cfg.scoring.experience.ontology_version
 
 
-def test_all_sources_disabled_and_gate_incomplete():
+def test_only_reviewed_complete_sources_are_enabled():
     cfg = load_config()
     for name, s in cfg.sources.sources.items():
-        assert s.enabled is False, name
-        assert s.gate_complete is False, name  # TODOs / no reviewer until M2 review
+        if s.enabled:
+            assert s.gate_complete and s.reviewed_by and s.reviewed_at, name
+
+
+def test_only_tmdb_is_enabled_so_far():
+    cfg = load_config()
+    assert {n for n, s in cfg.sources.sources.items() if s.enabled} == {"tmdb"}
+
+
+def test_tmdb_register_records_the_ai_prohibition():
+    assert "PROHIBITED" in load_config().sources.sources["tmdb"].ai_processing_rights
 
 
 def test_craft_features_not_assertable_from_text_scopes():
