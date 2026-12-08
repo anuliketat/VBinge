@@ -353,6 +353,8 @@ Tests: gateway fallback on 429/timeout; schema-invalid output → repair → qua
 
 Exit (spec P2): user can explain why they loved/disliked anchors; profile shows confirmed and uncertain signals separately; profile versions are immutable.
 
+**M5 status (built, tested against fakes; no real model call has been made):** `llm_gateway/` (OpenAI-compatible client, chain fallback on 429/timeout, budgets in `ops.api_usage` with an interactive reserve, one repair then quarantine, cache, privacy filter, injection boundary, `ops.model_runs` row per call); `taste/` (pure profile rules, deterministic question selection, interview, immutable versions via migration 0010, applied to Supabase); `POST /profile/interactions`, `POST /profile/confirm`, `GET /profile/anchors`, fuller `GET /profile`; web Taste and Profile pages; `make list-models`; golden-set scaffold. **Before first use:** put API keys in `.env`, run `make list-models`, replace every `TODO_SELECT_MODEL` in `config/models.yaml`. Until then the interview returns a clear 503. Known gaps: confirmed motifs cannot yet be retired or edited after saving (only proposals can be edited/discarded), interactions between features are not extracted yet, temporal motifs wait for M6 scene data, and the titles-only fallback for private notes is a clear error rather than a structured questionnaire (not reachable while all providers are marked private-notes-OK).
+
 ---
 
 ### M6 — Evidence store & experience fingerprints  *(spec P3, text-scope)*

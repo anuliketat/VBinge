@@ -1,4 +1,4 @@
-.PHONY: bootstrap dlq dev test test-integration lint typecheck migrate backup openapi check-config sync-providers audit-providers
+.PHONY: bootstrap dlq dev test test-integration lint typecheck migrate backup openapi check-config sync-providers audit-providers list-models
 BACKEND = uv run --directory backend
 DB_TEST_URL ?= postgresql+asyncpg://postgres:postgres@localhost:54329/vbinge_test
 
@@ -17,6 +17,9 @@ dlq:  ## list dead-lettered jobs; replay one with: make dlq ARGS="--replay JOB_I
 
 audit-providers:  ## TMDB availability for the titles in docs/audits/provider-audit-titles.yaml
 	$(BACKEND) python -m vbinge.entrypoints.cli audit-providers
+
+list-models:  ## live model ids per LLM provider (needs keys in .env); pick from these for config/models.yaml
+	$(BACKEND) python -m vbinge.entrypoints.cli list-models
 
 dev:  ## api + worker + scheduler + web (Ctrl-C stops all)
 	@trap 'kill 0' INT TERM EXIT; \

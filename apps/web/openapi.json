@@ -422,10 +422,236 @@
           }
         }
       }
+    },
+    "/api/v1/profile/interactions": {
+      "post": {
+        "tags": [
+          "taste"
+        ],
+        "summary": "Post Interaction",
+        "operationId": "post_interaction_api_v1_profile_interactions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InteractionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Post Interaction Api V1 Profile Interactions Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/profile/confirm": {
+      "post": {
+        "tags": [
+          "taste"
+        ],
+        "summary": "Confirm",
+        "operationId": "confirm_api_v1_profile_confirm_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Confirm Api V1 Profile Confirm Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/profile/anchors": {
+      "get": {
+        "tags": [
+          "taste"
+        ],
+        "summary": "Anchors",
+        "description": "Anchor titles = the latest LOVED/LIKED (positive) or NOT_FOR_ME/DISLIKED (contrast) feedback per title.",
+        "operationId": "anchors_api_v1_profile_anchors_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnchorsOut"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AnchorOut": {
+        "properties": {
+          "title_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Title Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "stance": {
+            "type": "string",
+            "enum": [
+              "POSITIVE",
+              "CONTRAST"
+            ],
+            "title": "Stance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title_id",
+          "title",
+          "stance"
+        ],
+        "title": "AnchorOut"
+      },
+      "AnchorsOut": {
+        "properties": {
+          "anchors": {
+            "items": {
+              "$ref": "#/components/schemas/AnchorOut"
+            },
+            "type": "array",
+            "title": "Anchors"
+          },
+          "positives": {
+            "type": "integer",
+            "title": "Positives"
+          },
+          "contrasts": {
+            "type": "integer",
+            "title": "Contrasts"
+          },
+          "target_min": {
+            "type": "integer",
+            "title": "Target Min"
+          },
+          "target_max": {
+            "type": "integer",
+            "title": "Target Max"
+          },
+          "ready": {
+            "type": "boolean",
+            "title": "Ready"
+          }
+        },
+        "type": "object",
+        "required": [
+          "anchors",
+          "positives",
+          "contrasts",
+          "target_min",
+          "target_max",
+          "ready"
+        ],
+        "title": "AnchorsOut"
+      },
+      "ConfirmIn": {
+        "properties": {
+          "proposal_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Proposal Id"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "ACCEPT",
+              "EDIT",
+              "REJECT"
+            ],
+            "title": "Action"
+          },
+          "accepted_motifs": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array",
+                "maxItems": 5
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accepted Motifs"
+          },
+          "labels": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Labels"
+          }
+        },
+        "type": "object",
+        "required": [
+          "proposal_id",
+          "action"
+        ],
+        "title": "ConfirmIn"
+      },
       "ConstraintsIn": {
         "properties": {
           "languages": {
@@ -587,6 +813,74 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "InteractionIn": {
+        "properties": {
+          "title_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Title Id"
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "WHOLE_TITLE",
+                  "SEQUENCE"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scope"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Text",
+            "default": ""
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "INTERVIEW",
+              "DEBRIEF"
+            ],
+            "title": "Kind",
+            "default": "INTERVIEW"
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "previous_proposal_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Proposal Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title_id"
+        ],
+        "title": "InteractionIn"
+      },
       "JobIn": {
         "properties": {
           "job_type": {
@@ -669,6 +963,33 @@
             },
             "type": "array",
             "title": "Constraints"
+          },
+          "confirmed_motifs": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Confirmed Motifs",
+            "default": []
+          },
+          "uncertain": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Uncertain",
+            "default": []
+          },
+          "pending_proposals": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Pending Proposals",
+            "default": []
           }
         },
         "type": "object",

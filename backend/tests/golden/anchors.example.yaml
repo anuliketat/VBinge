@@ -1,0 +1,16 @@
+# Golden set scaffold (spec 16.2). Copy to anchors.private.yaml (git-ignored) and record YOUR OWN assessments.
+# Used later to check that the taste model and fingerprints agree with your own judgement.
+version: 1
+anchors:
+  - title: "Inception"
+    year: 2010
+    stance: POSITIVE            # POSITIVE | CONTRAST
+    why_in_my_words: "Dream layers converging at the end; I like puzzles that pay off."
+    expected_motifs: ["Converging puzzle heists"]
+    expected_not_motifs: []
+  - title: "Fast Five"
+    year: 2011
+    stance: POSITIVE
+    why_in_my_words: "Ensemble set-pieces and team banter."
+    expected_motifs: ["Ensemble action set-pieces"]
+    expected_not_motifs: ["Converging puzzle heists"]   # different taste: must stay a separate motif

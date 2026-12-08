@@ -60,7 +60,7 @@ def reset(url: str) -> None:
     with psycopg.connect(url, autocommit=True) as c:
         c.execute(
             "TRUNCATE catalog.media_titles, availability.providers, taste.user_profiles, evidence.sources, "
-            "ops.jobs, ops.audit_events, ops.feature_flags, ops.provider_cursors, ops.idempotency_keys CASCADE"
+            "ops.jobs, ops.audit_events, ops.feature_flags, ops.provider_cursors, ops.idempotency_keys, ops.model_runs, ops.api_usage CASCADE"
         )
 
 

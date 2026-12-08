@@ -169,11 +169,35 @@ class SourcesConfig(_Strict):
     sources: dict[str, SourceEntry]
 
 
+class ProviderCfg(_Strict):
+    base_url: str | None = None
+    api_key_env: str | None = None
+    daily_request_budget: int | None = Field(default=None, gt=0)
+    private_notes_ok: bool = False
+
+
+class CapabilityCfg(_Strict):
+    chain: list[str] = []  # "provider:model"
+    temperature: float = Field(default=0, ge=0, le=2)
+    max_tokens: int | None = Field(default=None, gt=0)
+    timeout_s: float | None = Field(default=None, gt=0)
+    enabled: bool = True
+    reserved_interactive_budget: int | None = Field(default=None, ge=0)
+
+
 class ModelsConfig(_Strict):
-    # Model names are chosen at M5 from each provider's current free list.
-    capabilities: dict[str, dict[str, Any]] = {}
-    providers: dict[str, dict[str, Any]] = {}
+    providers: dict[str, ProviderCfg] = {}
+    capabilities: dict[str, CapabilityCfg] = {}
     embeddings: dict[str, Any] = {}
+
+    @model_validator(mode="after")
+    def _chains_reference_known_providers(self) -> ModelsConfig:
+        for name, cap in self.capabilities.items():
+            for entry in cap.chain:
+                provider, _, model = entry.partition(":")
+                if provider not in self.providers or not model:
+                    raise ValueError(f"capability {name!r}: bad chain entry {entry!r}")
+        return self
 
 
 class ProvidersIn(_Strict):

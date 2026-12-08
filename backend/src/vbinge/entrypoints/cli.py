@@ -106,10 +106,41 @@ async def _dlq(replay: str | None) -> None:
             print(*r, sep="  ")
 
 
+def list_models() -> int:
+    """Print each configured provider's live model list so config/models.yaml can be filled in by hand."""
+    import httpx
+
+    from vbinge.settings import get_env
+
+    cfg, env = load_config().models, get_env()
+    for name, prov in cfg.providers.items():
+        base = prov.base_url or (env.ollama_base_url if name == "ollama" else None)
+        key = getattr(env, prov.api_key_env.lower(), None) if prov.api_key_env else None
+        if not base or (prov.api_key_env and not key):
+            print(f"{name}: skipped (no base URL or API key in .env)")
+            continue
+        try:
+            r = httpx.get(
+                f"{base.rstrip('/')}/models",
+                headers={"authorization": f"Bearer {key}"} if key else {},
+                timeout=20,
+            )
+            r.raise_for_status()
+            ids = sorted(m.get("id", "?") for m in r.json().get("data", []))
+        except (httpx.HTTPError, ValueError) as exc:
+            print(f"{name}: failed ({type(exc).__name__})")
+            continue
+        print(f"{name}: {len(ids)} models")
+        for i in ids:
+            print(f"  {i}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="vbinge-cli")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check-config")
+    sub.add_parser("list-models", help="print live model ids per configured LLM provider")
     sp = sub.add_parser("sync-providers")
     sp.add_argument("--dry-run", action="store_true", help="match only; do not write to the database")
     bp = sub.add_parser("bootstrap", help="queue the catalogue bootstrap (the worker processes it)")
@@ -124,6 +155,8 @@ def main(argv: list[str] | None = None) -> int:
         load_config()
         print("config OK")
         return 0
+    if args.cmd == "list-models":
+        return list_models()
     if args.cmd == "sync-providers":
         return asyncio.run(sync_providers(args.dry_run))
     if args.cmd == "bootstrap":

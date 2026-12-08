@@ -1,15 +1,35 @@
-# Per-capability LLM routing. Model names are intentionally empty: they are chosen in M5 from each
-# provider's *current* free-model list and confirmed with the user. Do not fill from memory.
+# Per-capability LLM routing (spec 14). Chain entries are "provider:model", tried in order.
+# MODEL IDS ARE PLACEHOLDERS ("TODO_SELECT_MODEL"): the gateway refuses to call any entry that still has
+# one. Run `make list-models` on your machine (it prints each configured provider's live model list),
+# then replace the placeholders. Never fill these from memory.
 providers:
-  gemini: {base_url: null, api_key_env: GEMINI_API_KEY, daily_request_budget: null, private_notes_ok: false}
-  groq: {base_url: null, api_key_env: GROQ_API_KEY, daily_request_budget: null, private_notes_ok: false}
-  openrouter: {base_url: null, api_key_env: OPENROUTER_API_KEY, daily_request_budget: null, private_notes_ok: false}
-  ollama: {base_url: null, api_key_env: null, daily_request_budget: null, private_notes_ok: true}
+  # base_url values are the providers' documented OpenAI-compatible endpoints; confirm them when you pick models.
+  gemini:
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_API_KEY
+    daily_request_budget: 200   # conservative defaults below free-tier limits; edit to match your account
+    private_notes_ok: true      # user decision 2026-12-08: all enabled providers may receive private notes
+  groq:
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    daily_request_budget: 500
+    private_notes_ok: true
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    daily_request_budget: 50
+    private_notes_ok: true
+  ollama:
+    base_url: null              # taken from OLLAMA_BASE_URL (e.g. http://localhost:11434/v1)
+    api_key_env: null
+    daily_request_budget: null  # local: unlimited
+    private_notes_ok: true
 capabilities:
-  title_resolver: {chain: [], temperature: 0, max_tokens: null, timeout_s: null}
-  scene_sequence_analyser: {chain: [], temperature: 0, max_tokens: null, timeout_s: null}
-  taste_extractor: {chain: [], temperature: 0, max_tokens: null, timeout_s: null, reserved_interactive_budget: null}
-  review_analyser: {chain: [], temperature: 0, max_tokens: null, timeout_s: null}
-  candidate_judge: {chain: [], temperature: 0, max_tokens: null, timeout_s: null, enabled: false}
-  explanation_writer: {chain: [], temperature: 0, max_tokens: null, timeout_s: null}
+  title_resolver: {chain: ["gemini:TODO_SELECT_MODEL", "groq:TODO_SELECT_MODEL"], temperature: 0, max_tokens: 400, timeout_s: 30}
+  scene_sequence_analyser: {chain: ["gemini:TODO_SELECT_MODEL", "openrouter:TODO_SELECT_MODEL"], temperature: 0, max_tokens: 1500, timeout_s: 60}
+  taste_extractor: {chain: ["gemini:TODO_SELECT_MODEL", "groq:TODO_SELECT_MODEL", "openrouter:TODO_SELECT_MODEL", "ollama:TODO_SELECT_MODEL"], temperature: 0, max_tokens: 1500, timeout_s: 60, reserved_interactive_budget: 40}
+  review_analyser: {chain: ["gemini:TODO_SELECT_MODEL", "groq:TODO_SELECT_MODEL"], temperature: 0, max_tokens: 1500, timeout_s: 60}
+  candidate_judge: {chain: ["gemini:TODO_SELECT_MODEL"], temperature: 0, max_tokens: 800, timeout_s: 45, enabled: false}
+  explanation_writer: {chain: ["gemini:TODO_SELECT_MODEL", "groq:TODO_SELECT_MODEL"], temperature: 0.2, max_tokens: 600, timeout_s: 30}
+  question_phraser: {chain: ["gemini:TODO_SELECT_MODEL", "groq:TODO_SELECT_MODEL", "ollama:TODO_SELECT_MODEL"], temperature: 0.2, max_tokens: 200, timeout_s: 30, reserved_interactive_budget: 20}
 embeddings: {model: null, revision: null, dimensions: 384}

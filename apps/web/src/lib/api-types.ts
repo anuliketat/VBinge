@@ -201,10 +201,113 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/profile/interactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Interaction */
+        post: operations["post_interaction_api_v1_profile_interactions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm */
+        post: operations["confirm_api_v1_profile_confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/profile/anchors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Anchors
+         * @description Anchor titles = the latest LOVED/LIKED (positive) or NOT_FOR_ME/DISLIKED (contrast) feedback per title.
+         */
+        get: operations["anchors_api_v1_profile_anchors_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AnchorOut */
+        AnchorOut: {
+            /**
+             * Title Id
+             * Format: uuid
+             */
+            title_id: string;
+            /** Title */
+            title: string;
+            /**
+             * Stance
+             * @enum {string}
+             */
+            stance: "POSITIVE" | "CONTRAST";
+        };
+        /** AnchorsOut */
+        AnchorsOut: {
+            /** Anchors */
+            anchors: components["schemas"]["AnchorOut"][];
+            /** Positives */
+            positives: number;
+            /** Contrasts */
+            contrasts: number;
+            /** Target Min */
+            target_min: number;
+            /** Target Max */
+            target_max: number;
+            /** Ready */
+            ready: boolean;
+        };
+        /** ConfirmIn */
+        ConfirmIn: {
+            /**
+             * Proposal Id
+             * Format: uuid
+             */
+            proposal_id: string;
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "ACCEPT" | "EDIT" | "REJECT";
+            /** Accepted Motifs */
+            accepted_motifs?: number[] | null;
+            /** Labels */
+            labels?: {
+                [key: string]: string;
+            } | null;
+        };
         /** ConstraintsIn */
         ConstraintsIn: {
             /** Languages */
@@ -259,6 +362,31 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** InteractionIn */
+        InteractionIn: {
+            /**
+             * Title Id
+             * Format: uuid
+             */
+            title_id: string;
+            /** Scope */
+            scope?: ("WHOLE_TITLE" | "SEQUENCE") | null;
+            /**
+             * Text
+             * @default
+             */
+            text: string;
+            /**
+             * Kind
+             * @default INTERVIEW
+             * @enum {string}
+             */
+            kind: "INTERVIEW" | "DEBRIEF";
+            /** Answer */
+            answer?: string | null;
+            /** Previous Proposal Id */
+            previous_proposal_id?: string | null;
+        };
         /** JobIn */
         JobIn: {
             /** Job Type */
@@ -299,6 +427,27 @@ export interface components {
             }[];
             /** Constraints */
             constraints: {
+                [key: string]: unknown;
+            }[];
+            /**
+             * Confirmed Motifs
+             * @default []
+             */
+            confirmed_motifs: {
+                [key: string]: unknown;
+            }[];
+            /**
+             * Uncertain
+             * @default []
+             */
+            uncertain: {
+                [key: string]: unknown;
+            }[];
+            /**
+             * Pending Proposals
+             * @default []
+             */
+            pending_proposals: {
                 [key: string]: unknown;
             }[];
         };
@@ -748,6 +897,92 @@ export interface operations {
                     "application/json": {
                         [key: string]: unknown;
                     };
+                };
+            };
+        };
+    };
+    post_interaction_api_v1_profile_interactions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InteractionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_api_v1_profile_confirm_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    anchors_api_v1_profile_anchors_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnchorsOut"];
                 };
             };
         };

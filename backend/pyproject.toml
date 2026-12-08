@@ -49,6 +49,8 @@ select = ["E", "F", "I", "UP", "B", "ASYNC"]
 "migrations/**" = ["E501", "I001"]
 "src/vbinge/catalog/ingest.py" = ["E501"]  # long SQL strings
 "src/vbinge/jobs/*.py" = ["E501"]
+"src/vbinge/llm_gateway/*.py" = ["E501"]
+"src/vbinge/taste/*.py" = ["E501"]
 "src/vbinge/api/*.py" = ["E501"]  # long SQL strings
 "tests/**" = ["E501"]
 

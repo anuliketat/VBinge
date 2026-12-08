@@ -20,6 +20,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Link href="/" className="font-semibold">VBinge</Link>
           <Link href="/search">Search</Link>
           <Link href="/watchlist">Watchlist</Link>
+          <Link href="/taste">Taste</Link>
+          <Link href="/profile">Profile</Link>
           <Link href="/settings">Settings</Link>
           <Link href="/admin">Admin</Link>
         </nav>

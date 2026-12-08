@@ -13,6 +13,7 @@ from vbinge.api.auth import AuthUser, current_profile_id, current_user
 from vbinge.api.errors import ApiError
 from vbinge.api.idempotency import MutationKey, run_idempotent
 from vbinge.db.session import get_session
+from vbinge.taste.profile import load_snapshot
 
 router = APIRouter(prefix="/api/v1", tags=["profile"])
 
@@ -28,6 +29,9 @@ class ProfileOut(BaseModel):
     preference_features: list[dict[str, object]]
     preference_interactions: list[dict[str, object]]
     constraints: list[dict[str, object]]
+    confirmed_motifs: list[dict[str, object]] = []
+    uncertain: list[dict[str, object]] = []
+    pending_proposals: list[dict[str, object]] = []
 
 
 @router.get("/profile", response_model=ProfileOut)
@@ -65,6 +69,23 @@ async def get_profile(
             {"p": profile_id},
         )
     ).all()
+    snap = await load_snapshot(session, profile_id, row[1])
+    props = (
+        await session.execute(
+            text(
+                "SELECT id::text, patch, follow_up_question FROM taste.interview_proposals "
+                "WHERE profile_id=:p AND state='PENDING' ORDER BY created_at DESC"
+            ),
+            {"p": profile_id},
+        )
+    ).all()
+    pend = [{"proposal_id": r[0], "follow_up_question": r[2], "motifs": r[1]["motifs"]} for r in props]
+    # Hypotheses are the model's guesses: shown as uncertain, never part of the confirmed profile.
+    unc = [
+        {"statement": h["statement"], "confidence": h["confidence"], "quote": h["user_quote"]}
+        for r in props
+        for h in r[1]["hypotheses"]
+    ]
     return ProfileOut(
         profile_id=profile_id,
         email=user.email,
@@ -72,7 +93,10 @@ async def get_profile(
         profile_version=row[1],
         languages=list(row[2]),
         subscriptions=list(subs),
-        motifs=[],
+        motifs=snap["motifs"],
+        confirmed_motifs=[m for m in snap["motifs"] if m["state"] == "CONFIRMED"],
+        uncertain=[m for m in snap["motifs"] if m["state"] == "PROPOSED"] + unc,
+        pending_proposals=pend,
         preference_features=[],
         preference_interactions=[],
         constraints=[dict(r._mapping) for r in cons],

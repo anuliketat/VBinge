@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { call } from "@/lib/call";
 import type { Availability, TitleOut } from "@/lib/types";
@@ -9,8 +10,9 @@ const ACTIONS: [string, string][] = [
   ["STARTED", "Started"],
   ["COMPLETED", "Finished"],
   ["LIKED", "Liked"],
+  ["LOVED", "Loved (anchor)"],
   ["DISLIKED", "Disliked"],
-  ["NOT_FOR_ME", "Not for me"],
+  ["NOT_FOR_ME", "Not for me (anchor)"],
   ["HIDDEN", "Hide"],
 ];
 
@@ -41,6 +43,11 @@ async function Detail({ id }: { id: Promise<string> }) {
           ))}
         </ul>
       </section>
+      {t.watch_state && ["LIKED", "DISLIKED"].includes(t.watch_state) && (
+        <p className="mt-4 text-sm">
+          <Link href={`/taste?title=${t.id}&kind=DEBRIEF`} className="underline">Tell me why (short debrief)</Link>
+        </p>
+      )}
       {t.overview && <p className="mt-4">{t.overview}</p>}
       <form action={act} className="mt-4 flex flex-wrap gap-2" aria-label="Your feedback">
         {ACTIONS.map(([value, label]) => (

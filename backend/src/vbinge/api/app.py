@@ -8,6 +8,7 @@ from vbinge.api.errors import install_error_handlers
 from vbinge.api.routes_admin import router as admin_router
 from vbinge.api.routes_feedback import router as feedback_router
 from vbinge.api.routes_profile import router as profile_router
+from vbinge.api.routes_taste import router as taste_router
 from vbinge.api.routes_titles import router as titles_router
 from vbinge.logging import request_id_var
 
@@ -20,6 +21,7 @@ def create_app() -> FastAPI:
     app.include_router(titles_router)
     app.include_router(feedback_router)
     app.include_router(admin_router)
+    app.include_router(taste_router)
 
     @app.middleware("http")
     async def request_id_middleware(request: Request, call_next):  # type: ignore[no-untyped-def]
