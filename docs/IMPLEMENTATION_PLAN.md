@@ -324,6 +324,8 @@ Tests: API contract tests; feedback idempotency; "completed but disliked" stays 
 
 Exit (spec P1): user can search and see accurate current subscription availability for all five providers; false positives audited (re-run audit script).
 
+**M4 status (built, tested locally):** all API routes above plus `GET /watchlist`, `GET /admin/status`, the `catalog_search_ingest` job (search with few hits queues a TMDB lookup, deduplicated per query per day) and the `ops.api_usage` flush. Web pages: Search, Title detail, Watchlist, Settings (with data export), Admin. Known gaps: the TMDB logo file is not added (attribution text is in the footer; the logo must come from TMDB's brand page), no poster alt-text yet because posters are not rendered, and the Playwright smoke test is deferred (it needs a login bypass that must not live in production code). Experience/quality sections show an honest "not collected yet" until M6+.
+
 ---
 
 ### M5 — LLM gateway & taste model  *(spec P2)*

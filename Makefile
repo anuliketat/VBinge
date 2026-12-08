@@ -51,5 +51,5 @@ backup:   ## pg_dump of the Supabase DB to ./backups (needs DATABASE_URL and pg_
 	pg_dump "$$(echo $$DATABASE_URL | sed 's#+asyncpg##')" --no-owner -Fc -f backups/vbinge-$$(date +%Y%m%d-%H%M%S).dump
 
 openapi:  ## export OpenAPI schema and regenerate the TS client
-	$(BACKEND) python -c "import json; from vbinge.api.app import create_app; print(json.dumps(create_app().openapi(), indent=2))" > ../apps/web/openapi.json
+	$(BACKEND) python -c "import json; from vbinge.api.app import create_app; print(json.dumps(create_app().openapi(), indent=2))" > apps/web/openapi.json
 	cd apps/web && npx --yes openapi-typescript openapi.json -o src/lib/api-types.ts
