@@ -122,7 +122,13 @@ class TitleDetails(_M):
     title: str | None = None  # movie
     name: str | None = None  # tv
     original_language: str
+    original_title: str | None = None
+    original_name: str | None = None
     overview: str = ""
+    poster_path: str | None = None
+    status: str | None = None
+    runtime: int | None = None
+    origin_country: list[str] = Field(default_factory=list)
     release_date: str | None = None
     first_air_date: str | None = None
     vote_average: float = 0.0
@@ -140,6 +146,16 @@ class TitleDetails(_M):
     @property
     def display_title(self) -> str:
         return self.title or self.name or ""
+
+    @property
+    def has_watch_providers(self) -> bool:
+        """False when the response omitted watch/providers entirely (partial response)."""
+        return "watch_providers" in self.model_fields_set
+
+    @property
+    def year(self) -> int | None:
+        raw = self.release_date or self.first_air_date
+        return int(raw[:4]) if raw and raw[:4].isdigit() else None
 
     @property
     def directors(self) -> list[str]:

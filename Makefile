@@ -1,4 +1,4 @@
-.PHONY: dev test test-integration lint typecheck migrate backup openapi check-config sync-providers audit-providers
+.PHONY: bootstrap dlq dev test test-integration lint typecheck migrate backup openapi check-config sync-providers audit-providers
 BACKEND = uv run --directory backend
 DB_TEST_URL ?= postgresql+asyncpg://postgres:postgres@localhost:54329/vbinge_test
 
@@ -7,6 +7,13 @@ check-config:
 
 sync-providers:  ## map TMDB IN providers to the 5 canonical keys (needs TMDB source enabled + DATABASE_URL)
 	$(BACKEND) python -m vbinge.entrypoints.cli sync-providers
+
+MAX_PAGES ?= 10
+bootstrap:  ## queue the catalogue bootstrap; the worker (make dev) processes it. e.g. make bootstrap MAX_PAGES=5
+	$(BACKEND) python -m vbinge.entrypoints.cli bootstrap --max-pages $(MAX_PAGES)
+
+dlq:  ## list dead-lettered jobs; replay one with: make dlq ARGS="--replay JOB_ID"
+	$(BACKEND) python -m vbinge.entrypoints.cli dlq $(ARGS)
 
 audit-providers:  ## TMDB availability for the titles in docs/audits/provider-audit-titles.yaml
 	$(BACKEND) python -m vbinge.entrypoints.cli audit-providers

@@ -72,12 +72,50 @@ def audit_providers(titles_file: Path, out_dir: Path) -> int:
     return 0
 
 
+async def _enqueue_cli(job_type: str, key: str, payload: dict[str, object]) -> None:
+    from vbinge.db.session import get_sessionmaker
+    from vbinge.jobs.queue import enqueue
+
+    async with get_sessionmaker()() as s:
+        job = await enqueue(s, "catalog", job_type, key, payload, priority=4)
+        await s.commit()
+    print("queued" if job else "already queued for this window", job_type)
+
+
+async def _dlq(replay: str | None) -> None:
+    from uuid import UUID
+
+    from sqlalchemy import text
+
+    from vbinge.db.session import get_sessionmaker
+    from vbinge.jobs.queue import replay_dead
+
+    async with get_sessionmaker()() as s:
+        if replay:
+            ok = await replay_dead(s, UUID(replay))
+            await s.commit()
+            print("replayed" if ok else "not a DEAD job")
+            return
+        rows = await s.execute(
+            text(
+                "SELECT j.id, j.job_type, d.error_code, d.created_at, d.replayed_at FROM ops.dead_letters d "
+                "JOIN ops.jobs j ON j.id = d.job_id ORDER BY d.created_at DESC LIMIT 50"
+            )
+        )
+        for r in rows.all():
+            print(*r, sep="  ")
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="vbinge-cli")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check-config")
     sp = sub.add_parser("sync-providers")
     sp.add_argument("--dry-run", action="store_true", help="match only; do not write to the database")
+    bp = sub.add_parser("bootstrap", help="queue the catalogue bootstrap (the worker processes it)")
+    bp.add_argument("--max-pages", type=int, default=10, help="discover pages per provider/media/type")
+    dp = sub.add_parser("dlq", help="list dead-lettered jobs, or replay one")
+    dp.add_argument("--replay", metavar="JOB_ID")
     ap = sub.add_parser("audit-providers")
     ap.add_argument("--titles", type=Path, default=REPO / "docs/audits/provider-audit-titles.yaml")
     ap.add_argument("--out", type=Path, default=REPO / "docs/audits")
@@ -88,6 +126,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.cmd == "sync-providers":
         return asyncio.run(sync_providers(args.dry_run))
+    if args.cmd == "bootstrap":
+        key = f"manual:{datetime.now(UTC):%Y%m%d%H}"
+        asyncio.run(_enqueue_cli("catalog_bootstrap", key, {"max_pages": args.max_pages}))
+        return 0
+    if args.cmd == "dlq":
+        asyncio.run(_dlq(args.replay))
+        return 0
     return audit_providers(args.titles, args.out)
 
 

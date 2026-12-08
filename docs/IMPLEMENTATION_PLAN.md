@@ -294,6 +294,13 @@ Tasks
 
 Tests: duplicate delivery of the same job is a no-op (§16.4 last bullet); stale state never `FRESH`; rent/buy-only excluded from default feed (§16.4); remake not joined to wrong row (§16.4); partial provider outage keeps other providers visible (§16.4); DLQ + replay.
 
+M3 build notes
+- Access types counted as available by default: SUBSCRIPTION, FREE_WITH_ADS, FREE (owner decision, 2026-12-08). RENT/BUY are stored but never eligible.
+- "Amazon Prime Video with Ads" (TMDB 2100) is a VARIANT alias of PRIME_VIDEO (`provider_aliases.alias_kind`), not a separate provider; one Prime span results.
+- Bootstrap pages TMDB discover in popularity order, capped by `max_pages` per provider/media/type (default 10 = 200 titles each) to stay inside the free tier. Raise it with `make bootstrap MAX_PAGES=N`.
+- Deferred: TMDB digital release dates (type 4) and director-based identity checks (credits are not stored yet); `release_calendar_sync`, `quality_refresh` and `trend_collect` schedules arrive with M7 and M9.
+- Live smoke run (real TMDB, scratch DB): 373 jobs, 0 failures, 336 titles, 541 spans, 22 MB; no span flagged as a new arrival (bootstrap titles are never labelled new).
+
 Exit: catalogue for the five services in IN is ingested; availability refreshes on schedule; stale and unknown states are correct.
 
 ---

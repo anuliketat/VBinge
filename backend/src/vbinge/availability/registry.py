@@ -40,6 +40,12 @@ class KeyMatch:
     vendor_ids: tuple[int, ...] = ()
     vendor_names: tuple[str, ...] = ()
     related_unmapped: tuple[tuple[int, str], ...] = ()  # similar names we did NOT map (review hints)
+    variant_ids: tuple[int, ...] = ()  # extra listings of the same service (exact names from config)
+    variant_names: tuple[str, ...] = ()
+
+    @property
+    def all_vendor_ids(self) -> tuple[int, ...]:
+        return (*self.vendor_ids, *self.variant_ids) if self.status == "MATCHED" else ()
 
     @property
     def vendor_id(self) -> int | None:
@@ -54,7 +60,9 @@ def match_providers(cfg: ProvidersIn, providers: list[WatchProviderInfo]) -> lis
         wanted = {_norm(a) for a in aliases}
         hits = sorted((p for p in unique if _norm(p.provider_name) in wanted), key=lambda p: p.provider_id)
         stems = {_norm(a).split()[0] for a in aliases}
-        hit_ids = {p.provider_id for p in hits}
+        vwanted = {_norm(a) for a in cfg.variants.get(key, [])}
+        vhits = sorted((p for p in unique if _norm(p.provider_name) in vwanted), key=lambda p: p.provider_id)
+        hit_ids = {p.provider_id for p in hits} | {p.provider_id for p in vhits}
         related = tuple(
             sorted(
                 (p.provider_id, p.provider_name)
@@ -72,6 +80,8 @@ def match_providers(cfg: ProvidersIn, providers: list[WatchProviderInfo]) -> lis
                 tuple(p.provider_id for p in hits),
                 tuple(p.provider_name for p in hits),
                 related,
+                tuple(p.provider_id for p in vhits),
+                tuple(p.provider_name for p in vhits),
             )
         )
     return out
@@ -108,31 +118,53 @@ async def persist_matches(session: AsyncSession, matches: list[KeyMatch]) -> Syn
             ),
             {"k": m.key, "n": DISPLAY_NAMES[m.key]},
         )
-        row = (
+        pid = (
             await session.execute(
-                text(
-                    "SELECT p.id, a.vendor_provider_id FROM availability.providers p "
-                    "LEFT JOIN availability.provider_aliases a ON a.provider_id = p.id "
-                    " AND a.vendor = :v AND a.region = 'IN' AND a.effective_to IS NULL "
-                    "WHERE p.provider_key = :k"
-                ),
-                {"v": VENDOR, "k": m.key},
+                text("SELECT id FROM availability.providers WHERE provider_key = :k"), {"k": m.key}
             )
-        ).one()
-        pid, active = row
-        vendor_id = str(m.vendor_id)
-        if active is None:
+        ).scalar_one()
+        wanted = [(m.vendor_ids[0], m.vendor_names[0], "PRIMARY")] + [
+            (i, n, "VARIANT") for i, n in zip(m.variant_ids, m.variant_names, strict=True)
+        ]
+        for vid, vname, kind in wanted:
+            existing = (
+                await session.execute(
+                    text(
+                        "SELECT provider_id, alias_kind FROM availability.provider_aliases "
+                        "WHERE vendor = :v AND vendor_provider_id = :vid AND region = 'IN' "
+                        "AND effective_to IS NULL"
+                    ),
+                    {"v": VENDOR, "vid": str(vid)},
+                )
+            ).first()
+            if existing is not None:
+                if existing[0] != pid:
+                    report.conflicts.append(f"{m.key}: vendor id {vid} already mapped to another provider")
+                continue
+            if kind == "PRIMARY":
+                other = (
+                    await session.execute(
+                        text(
+                            "SELECT vendor_provider_id FROM availability.provider_aliases "
+                            "WHERE provider_id = :p AND vendor = :v AND region = 'IN' "
+                            "AND effective_to IS NULL AND alias_kind = 'PRIMARY'"
+                        ),
+                        {"p": pid, "v": VENDOR},
+                    )
+                ).scalar()
+                if other is not None:
+                    report.conflicts.append(f"{m.key}: stored {other}, TMDB now says {vid}")
+                    continue
             await session.execute(
                 text(
                     "INSERT INTO availability.provider_aliases "
-                    "(provider_id, vendor, vendor_provider_id, vendor_display_name, region, verified_at) "
-                    "VALUES (:p, :v, :vid, :vn, 'IN', now())"
+                    "(provider_id, vendor, vendor_provider_id, vendor_display_name, region, "
+                    "verified_at, alias_kind) "
+                    "VALUES (:p, :v, :vid, :vn, 'IN', now(), :kind)"
                 ),
-                {"p": pid, "v": VENDOR, "vid": vendor_id, "vn": m.vendor_names[0]},
+                {"p": pid, "v": VENDOR, "vid": str(vid), "vn": vname, "kind": kind},
             )
-            report.created.append(f"{m.key} -> {vendor_id}")
-        elif active != vendor_id:
-            report.conflicts.append(f"{m.key}: stored {active}, TMDB now says {vendor_id}")
+            report.created.append(f"{m.key} -> {vid} ({kind})")
     for line in report.conflicts + report.flagged:
         log.warning("provider registry needs review: %s", line)
     if report.conflicts or report.flagged:

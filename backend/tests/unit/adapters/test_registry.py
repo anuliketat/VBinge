@@ -31,7 +31,8 @@ def test_real_in_snapshot_maps_each_key_to_exactly_one_vendor_id():
 def test_lookalikes_are_not_mapped_but_surface_as_review_hints():
     m = by_key(match_providers(load_config().providers_in, providers()))
     related = {name for _, name in m["PRIME_VIDEO"].related_unmapped}
-    assert "Amazon Prime Video with Ads" in related
+    assert "Amazon Prime Video with Ads" not in related  # mapped as a variant instead
+    assert {"Amazon Prime Video Free with Ads", "Amazon Video"} <= related  # still only hints
     assert "Netflix Kids" in {n for _, n in m["NETFLIX"].related_unmapped}
     assert 2 not in m["APPLE_TV_PLUS"].vendor_ids  # "Apple TV Store" (rent/buy) never matched
 
@@ -54,3 +55,11 @@ def test_every_canonical_key_is_covered_by_config():
         "APPLE_TV_PLUS",
         "JIOHOTSTAR",
     }
+
+
+def test_prime_ad_tier_is_a_variant_of_prime_not_a_second_provider():
+    m = by_key(match_providers(load_config().providers_in, providers()))
+    prime = m["PRIME_VIDEO"]
+    assert prime.vendor_ids == (119,) and prime.variant_ids == (2100,)
+    assert prime.all_vendor_ids == (119, 2100)
+    assert all(not m[k].variant_ids for k in m if k != "PRIME_VIDEO")

@@ -52,3 +52,6 @@ def migrated_db() -> str:
 def conn(migrated_db: str):
     with psycopg.connect(migrated_db, autocommit=True) as c:
         yield c
+
+
+from .m3 import session, sm  # noqa: E402, F401  (shared M3 fixtures)

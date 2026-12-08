@@ -178,7 +178,8 @@ class ModelsConfig(_Strict):
 
 class ProvidersIn(_Strict):
     region: str
-    providers: dict[str, list[str]]  # canonical key -> alias list
+    providers: dict[str, list[str]]  # canonical key -> alias list (must resolve to exactly one vendor id)
+    variants: dict[str, list[str]] = {}  # canonical key -> exact names of extra listings of the same service
 
 
 class Config(_Strict):

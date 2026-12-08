@@ -6,7 +6,7 @@ availability:
   hot_refresh_hours: 12
   warm_refresh_hours: 48
   stale_after_hours: 24
-  included_access_types: [SUBSCRIPTION]
+  included_access_types: [SUBSCRIPTION, FREE_WITH_ADS, FREE]
 all_time:
   weights: {personal_fit: 0.65, quality: 0.25, evidence: 0.10}
   motif_fit_weights: {component: 0.30, interaction: 0.25, sequence: 0.35, narrative: 0.10}

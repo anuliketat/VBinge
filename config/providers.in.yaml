@@ -9,3 +9,7 @@ providers:
   ZEE5: ["ZEE5", "Zee5"]
   APPLE_TV_PLUS: ["Apple TV+", "Apple TV Plus", "Apple TV"]
   JIOHOTSTAR: ["JioHotstar", "Jio Hotstar", "Disney+ Hotstar", "Hotstar"]
+# Variants are extra TMDB listings of the SAME service (e.g. the ad tier). They must match exactly and are
+# mapped to the canonical key as VARIANT aliases. Anything not listed here is never mapped.
+variants:
+  PRIME_VIDEO: ["Amazon Prime Video with Ads"]
