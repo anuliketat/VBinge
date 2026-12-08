@@ -346,6 +346,30 @@ async def storage_budget_check(ctx: JobContext, payload: dict[str, Any]) -> dict
     return {"mb": round(mb, 1), "action": action}
 
 
+async def catalog_search_ingest(ctx: JobContext, payload: dict[str, Any]) -> dict[str, Any]:
+    """A user search found few local titles: look the query up on TMDB and queue the top matches."""
+    query = str(payload["query"])[:100]
+    now = ctx.clock()
+    queued = 0
+    async with ctx.sessionmaker() as s:
+        if await _flag(s, PAUSE_FLAG):
+            return {"skipped": "ingestion_paused"}
+        for media in MEDIA:
+            page = await ctx.tmdb.search(media, query)
+            for item in page.results[:5]:
+                job = await enqueue(
+                    s,
+                    "catalog",
+                    "catalog_fetch_title",
+                    fetch_key(media, item.id, now),
+                    {"media": media, "tmdb_id": item.id},
+                    priority=2,
+                )
+                queued += job is not None
+        await s.commit()
+    return {"queued": queued}
+
+
 HANDLERS: dict[str, Handler] = {
     "provider_registry_sync": provider_registry_sync,
     "catalog_bootstrap": catalog_bootstrap,
@@ -355,4 +379,5 @@ HANDLERS: dict[str, Handler] = {
     "catalog_delta_sync": catalog_delta_sync,
     "availability_reconcile": availability_reconcile,
     "storage_budget_check": storage_budget_check,
+    "catalog_search_ingest": catalog_search_ingest,
 }
