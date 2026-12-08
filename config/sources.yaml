@@ -15,9 +15,9 @@ sources:
     ai_processing_rights: "Per user-supplied summary of the terms (2026-12-08); verify against the page. PROHIBITED: no training, validating or feeding ML/AI models or LLMs with TMDB content, and no building datasets for that purpose. TMDB text (overview, keywords, reviews) must never be sent to an LLM or embedding model unless TMDB grants written permission."
     deletion_obligations: "Per user-supplied summary of the terms (2026-12-08); verify against the page. On licence termination, cease use and purge all cached/stored TMDB content; DMCA notices supported."
     rate_limits: "Per user-supplied summary of the terms (2026-12-08); verify against the page. IP-based soft CDN limit of roughly 40-50 req/s and 20 simultaneous connections per IP; HTTP 429 when exceeded. Adapter uses 20 req/s."
-    reviewed_by: null
-    reviewed_at: null
-    enabled: false
+    reviewed_by: "anuliketat (confirmed in chat)"
+    reviewed_at: "2026-12-08"
+    enabled: true
   watchmode:
     provider: "Watchmode"
     dataset_or_api: "API (availability, deep links)"

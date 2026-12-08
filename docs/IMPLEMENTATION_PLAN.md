@@ -272,6 +272,9 @@ adapter fetches the full list and filters on `display_priorities`; aliases are m
 "Netflix Kids", "Apple TV Store" (rent/buy) and "Amazon Prime Video with Ads"; unmapped look-alikes are reported as
 review hints, never auto-mapped.
 
+Terms decision (ADR 0002): TMDB text is never sent to an LLM or embedded; M6/M8 evidence comes from Wikipedia plots,
+Wikidata, user notes only; TMDB data is re-fetched within 6 months; YouTube counts are not used in scores.
+
 Exit (spec P0): all five providers map to TMDB IN provider IDs; provider audit written; source register confirmed by user; no blocked critical data dependency.
 
 ---
